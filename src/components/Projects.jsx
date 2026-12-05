@@ -143,7 +143,7 @@ function Shot({ type }) {
         <span className="ks-nav">
           <b className="ks-dot" />
           kepa
-          <em>Join the test</em>
+          <em>Get it on Play</em>
         </span>
         <span className="ks-title">
           Never caught

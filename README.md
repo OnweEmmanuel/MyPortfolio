@@ -72,7 +72,7 @@ Almost all text lives in [`src/data.js`](src/data.js), so most updates don't tou
 
 ### Kepa
 
-Kepa (an Android app; its code is private) has its own website at [getkepa.pages.dev](https://getkepa.pages.dev/), repo `OnweEmmanuel/kepa-site`, including the privacy policy Google Play links to. The Kepa card here links there; its mini preview uses `public/assets/kepa/kepa-mark.png`.
+Kepa (an Android app; its code is private) is live on [Google Play](https://play.google.com/store/apps/details?id=app.kepa.kepa) and has its own website at [getkepa.pages.dev](https://getkepa.pages.dev/), repo `OnweEmmanuel/kepa-site`, including the privacy policy Google Play links to. The Kepa card here links to the Play listing; its mini preview uses `public/assets/kepa/kepa-mark.png`.
 
 Prices live in [`src/pricing.js`](src/pricing.js). The homepage teaser and the [`/pricing/`](pricing/index.html) page both read from it, so change a price once and both update.
 

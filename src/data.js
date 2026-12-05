@@ -222,9 +222,9 @@ export const projects = [
     url: "kepa › android",
     shot: "kepa",
     description:
-      "A free, private tracker for subscriptions, debit orders, renewals and warranties, built in Flutter for West and Southern Africa. Reminders, bank-statement import and on-device slip scanning; nothing leaves the phone.",
-    // Kepa has its own site (repo OnweEmmanuel/kepa-site); the app's code is private.
-    link: { label: "see kepa", href: "https://getkepa.pages.dev/" },
+      "A free, private tracker for subscriptions, debit orders, renewals and warranties, built in Flutter for West and Southern Africa. Reminders, bank-statement import and on-device slip scanning; nothing leaves the phone. Now on Google Play.",
+    // Kepa is live on Google Play; its site and source live in OnweEmmanuel/kepa-site.
+    link: { label: "get it on google play", href: "https://play.google.com/store/apps/details?id=app.kepa.kepa" },
   },
   {
     title: "Kepa website",
