@@ -1,5 +1,10 @@
 # Builds the Vite site and publishes dist/ to GitHub Pages on every push to main.
 # Requires Settings → Pages → Build and deployment → Source: "GitHub Actions".
+#
+# Build and deploy share one job on purpose: GitHub keeps the Pages artifact for
+# only one day, so a deploy-only re-run (or "Re-run deployment" in the UI) dies
+# with "No artifacts named github-pages were found". One job means any re-run
+# rebuilds the site first.
 name: Deploy to GitHub Pages
 
 on:
@@ -17,8 +22,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -31,13 +39,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
