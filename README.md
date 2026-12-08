@@ -19,7 +19,7 @@ It's a single-page React site with a bold, playful developer theme: a self-typin
 | **Projects** | Browser-window cards that tilt toward the mouse. Clicking a card opens the project. |
 | **Services** | What I build: each service with who it suits, what's included and the stack used. |
 | **Side quests** | The fun bit: hobbies as game achievement cards (CODM, Clash of Clans, anime, manga, bowling, mini golf), each with a joke stat bar. |
-| **Pricing teaser** | Three small package cards with a link to the full pricing page. |
+| **Website invite** | A short "need a website like this?" note, illustrated with cash, a card and a paid invoice, that leads to email. |
 | **Contact** | Email link and a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
 
 People who have "reduce motion" turned on in their device settings get a still version of the site.
@@ -74,8 +74,6 @@ Almost all text lives in [`src/data.js`](src/data.js), so most updates don't tou
 
 Kepa (an Android app; its code is private) is live on [Google Play](https://play.google.com/store/apps/details?id=app.kepa.kepa) and has its own website at [getkepa.pages.dev](https://getkepa.pages.dev/), repo `OnweEmmanuel/kepa-site`, including the privacy policy Google Play links to. The Kepa card here links to the Play listing; its mini preview uses `public/assets/kepa/kepa-mark.png`.
 
-Prices live in [`src/pricing.js`](src/pricing.js). The homepage teaser and the [`/pricing/`](pricing/index.html) page both read from it, so change a price once and both update.
-
 A few things live elsewhere:
 
 - **Terminal commands:** `COMMANDS` in [`src/components/Terminal.jsx`](src/components/Terminal.jsx)
@@ -89,14 +87,11 @@ A few things live elsewhere:
 ```text
 MyPortfolio/
 ├── index.html                 # homepage entry: title, meta tags, fonts, favicons
-├── pricing/index.html         # /pricing/ page entry, with its own title and description
 ├── public/assets/favicon/     # favicons (SVG + PNG sizes), served as-is
 ├── src/
-│   ├── main.jsx               # mounts <App /> (homepage)
-│   ├── pricing-main.jsx       # mounts <PricingPage />
+│   ├── main.jsx               # mounts <App />
 │   ├── App.jsx                # page layout, in section order
 │   ├── data.js                # all site content
-│   ├── pricing.js             # packages, care plans, add-ons and terms
 │   ├── styles.css             # colours, typography and every section's styles
 │   ├── utils.js
 │   ├── hooks/
@@ -108,12 +103,11 @@ MyPortfolio/
 │       ├── Marquee.jsx, Statement.jsx
 │       ├── Experience.jsx, Education.jsx, Stack.jsx
 │       ├── Projects.jsx, Services.jsx, SideQuests.jsx
-│       ├── PricingTeaser.jsx
-│       ├── pricing/           # PricingPage, Comparison (table on desktop, cards on mobile)
+│       ├── WebsiteInvite.jsx
 │       ├── Contact.jsx, Terminal.jsx, MailLink.jsx, Footer.jsx
 │       └── Reveal.jsx, BlockHead.jsx   # shared: scroll-in animation, section heading
 ├── package.json
-└── vite.config.js             # base path and the two page entries
+└── vite.config.js             # base path and the page entry
 ```
 
 ---

@@ -7,12 +7,10 @@ export default defineConfig({
   // GitHub Pages serves this repo at https://onweemmanuel.github.io/MyPortfolio/
   base: "/MyPortfolio/",
   build: {
-    // Each HTML file is its own page: / and /pricing/. Kepa has its own
-    // site at https://getkepa.pages.dev/ (repo OnweEmmanuel/kepa-site).
+    // Kepa has its own site at https://getkepa.pages.dev/ (repo OnweEmmanuel/kepa-site).
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, "index.html"),
-        pricing: resolve(import.meta.dirname, "pricing/index.html"),
       },
     },
   },
