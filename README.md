@@ -1,6 +1,6 @@
 # Emmanuel Onwe — Portfolio
 
-Personal portfolio for **Emmanuel Onwe**, a full-stack software engineer. Career built in Cape Town, moving back to Lagos, and open to projects anywhere in the world.
+Personal portfolio for **Emmanuel Onwe**, a full-stack software engineer. Based in Nigeria and open to remote opportunities worldwide.
 
 It's a single-page React site with a bold, playful developer theme: a self-typing code editor, scroll-driven animation, and a terminal visitors can actually type into.
 
