@@ -2,14 +2,102 @@
 
 export const EMAIL = "cyberkuv@gmail.com";
 export const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
+export const PHONE = "+234 913 461 3337";
+export const PHONE_HREF = "tel:+2349134613337";
 export const GITHUB_URL = "https://github.com/OnweEmmanuel";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/emmanuel-onwe-97355a184/";
 
 export const location = {
   country: "Nigeria",
+  timezone: "WAT, UTC+1",
   sticker: "based in Nigeria",
-  summary: "Based in Nigeria. Open to remote opportunities worldwide.",
+  availability: "EU/UK hours · open to remote",
+  summary: "Based in Nigeria (WAT, UTC+1). Available for EU and UK business hours. Open to remote.",
 };
+
+// Languages section cards; `level` is also used by the contact chips.
+export const languages = [
+  {
+    name: "English",
+    level: "native",
+    tag: "everyday mode",
+    theme: "english",
+    word: "English",
+    note: "Native. My everyday language for work, docs, debugging and terrible jokes.",
+    tokens: ["hello", "ship it", "let's build"],
+  },
+  {
+    name: "Yoruba",
+    level: "intermediate",
+    tag: "heritage",
+    theme: "yoruba",
+    word: "Yorùbá",
+    note: "My heritage language and a big part of who I am. Intermediate, and still growing with it.",
+    tokens: ["Ẹ káàbọ̀ — welcome", "Báwo ni? — how are you", "Ẹ ṣé — thank you"],
+  },
+  {
+    name: "Yala",
+    level: "heritage",
+    tag: "dad's language · Cross River",
+    theme: "yala",
+    word: "Yala",
+    note: "My dad's language from Cross River State. I don't know a single word yet — but it's my heritage, so it belongs here.",
+    tokens: ["Cross River State", "my dad's language", "0 words so far"],
+  },
+  {
+    name: "Japanese",
+    level: "anime-taught",
+    tag: "One Piece energy",
+    theme: "japanese",
+    word: "Nihongo",
+    note: "Easy, speakable phrases picked up from anime — One Piece is the big one.",
+    tokens: [
+      "ohayou gozaimasu — good morning",
+      "ogenki desu ka? — how are you?",
+      "sayonara — goodbye",
+      "arigatou — thank you",
+    ],
+  },
+  {
+    name: "German",
+    level: "basic",
+    tag: "Blue Exorcist",
+    theme: "german",
+    word: "Deutsch",
+    note: "Greetings and numbers 1–10, learned from Blue Exorcist. The anime did the teaching.",
+    tokens: ["Hallo", "Guten Morgen", "Danke"],
+    numbers: ["eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"],
+  },
+];
+
+// Reference cards; `photo` is a filename in public/assets/references/.
+// `theme` picks the card's company colours from src/styles.css.
+export const references = [
+  {
+    name: "Joshua Alexander",
+    role: "CEO, Infodocs",
+    company: "InfoDocs",
+    phone: "+27 82 467 6691",
+    photo: "joshua-alexander.jpg",
+    theme: "infodocs",
+  },
+  {
+    name: "Don Kruger",
+    role: "Product Manager, EasyCrypto",
+    company: "EasyCrypto",
+    phone: "+27 84 555 3333",
+    photo: "don-kruger.jpg",
+    theme: "easycrypto",
+  },
+  {
+    name: "Buddy Kassim",
+    role: "WeThinkCode",
+    company: "WeThinkCode_",
+    phone: "+27 84 915 3908",
+    photo: "buddy-kassim.jpg",
+    theme: "wethinkcode",
+  },
+];
 
 // Nav links, in page order; each id matches a section on the homepage.
 export const navItems = [
@@ -19,6 +107,8 @@ export const navItems = [
   { id: "projects", label: "projects" },
   { id: "services", label: "services" },
   { id: "side-quests", label: "fun" },
+  { id: "languages", label: "langs" },
+  { id: "references", label: "refs" },
   { id: "contact", label: "contact" },
 ];
 
@@ -72,87 +162,77 @@ export const experience = [
     hash: "a3f9c14",
     head: true,
     company: "InfoDocs",
-    role: "Full-Stack Software Engineer",
+    role: "Full-Stack Engineer",
     start: "2024-05",
     end: "2026-09",
     summary:
-      "Full-stack engineering on InfoDocs, a company-secretarial SaaS platform. I worked across the Laravel backend and the Angular frontend, building and maintaining the APIs, background processing and user-facing workflows the product runs on, and tracing production issues from the interface down to the database.",
+      "Full-stack engineer on InfoDocs, a B2B company-secretariat platform for South African companies holding records on approximately 159,000 companies. I owned data integrity across the platform, keeping records synchronised with CIPC and multiple third-party data providers, and worked end to end across Angular and TypeScript front ends and C#/.NET and Laravel back ends.",
     groups: [
       {
-        title: "backend",
+        title: "data integrity",
         points: [
-          "Developed and maintained backend features in PHP and Laravel 11, implementing business logic in service classes composed through dependency injection.",
-          "Built and maintained RESTful API endpoints for the Angular frontend, using Postman to test request and response contracts as they changed.",
-          "Implemented background jobs on Redis queues, monitored through Laravel Horizon, moving slow work out of the request cycle with explicit failure handling and logging.",
+          "Owned data integrity across the platform, keeping company records synchronised with CIPC, the national companies registry, and multiple third-party data providers.",
+          "Created and maintained the NOVA data tables and the tooling built on them, giving support and internal staff a supported route to make corrections without bypassing validation.",
+          "Built change-provenance tracking that records whether a field was changed by a data-provider integration or by an internal user, making every record auditable and disputes traceable to a source.",
+          "Significantly reduced duplicate records by enforcing consistency across all data providers and adding validation gates before any update is written.",
         ],
       },
       {
-        title: "database",
+        title: "integrations & reporting",
         points: [
-          "Wrote and maintained the MySQL queries and model relationships behind data-driven features, with a focus on data integrity across related records.",
-          "Optimised database interactions where features needed it, and kept structured data consistent at the application level.",
-        ],
-      },
-      {
-        title: "frontend",
-        points: [
-          "Built and improved features in Angular and TypeScript, integrating components with backend APIs.",
-          "Refined existing user-facing workflows and responsive layouts across the application.",
+          "Built and maintained third-party data-provider integrations and generated the compliance reports used by internal teams.",
         ],
       },
       {
         title: "quality & delivery",
         points: [
-          "Investigated and resolved production issues across frontend and backend, using application logs to find root causes instead of patching symptoms.",
-          "Reviewed and raised pull requests on Bitbucket, tracked work in Jira, and followed the team's development and deployment process.",
-          "Wrote and maintained technical documentation so features stayed understandable after they shipped.",
+          "Worked in a mandatory peer-review workflow: reviewed colleagues' changes and had every change of my own reviewed before merge.",
+          "Wrote PHPUnit test coverage for data-sync and record-update paths.",
         ],
       },
     ],
-    stack: ["PHP", "Laravel 11", "MySQL", "Redis", "Laravel Horizon", "Angular", "TypeScript", "JavaScript", "REST APIs", "Docker", "Git", "Bitbucket", "Jira", "Postman"],
+    stack: ["C#", ".NET", "PHP", "Laravel", "Angular", "TypeScript", "JavaScript", "REST APIs", "SQL Server", "MySQL", "MongoDB", "Docker", "Git", "Bitbucket", "Jira", "Confluence", "Postman", "PHPUnit"],
   },
   {
     hash: "7be2101",
     company: "EasyCrypto",
-    role: "Full-Stack Developer",
+    role: "Full-Stack Software Developer",
     start: "2021-02",
     end: "2023-11",
     summary:
-      "Full-stack developer on EasyCrypto, the cryptocurrency platform from EasyEquities. I joined the product team on an established ASP.NET and C# codebase, delivering features and improvements across the frontend and backend, and took part in the team's testing and pair programming.",
+      "Full-stack software developer on EasyCrypto, a high-volume cryptocurrency exchange later integrated with EasyEquities. I worked across the stack on stored procedures and SQL, API endpoints, backend services and UI changes, in a paired-programming team.",
     points: [
-      "Developed and maintained full-stack application features in ASP.NET and C#, from user interface implementation through to backend logic and API integration.",
-      "Wrote and maintained SQL stored procedures behind the platform's data access, and connected frontend views to backend services through REST APIs.",
-      "Debugged and troubleshot issues across the stack, improving how established features behaved inside an existing codebase.",
-      "Tested new and changed functionality before release, working through Azure DevOps as part of the team's delivery process.",
-      "Pair-programmed with other developers to work through problems, share context and keep the codebase consistent.",
+      "Worked across the full stack on a high-volume exchange: stored procedures and SQL, API endpoints, backend services and UI changes.",
+      "Designed the login announcement modal, including its dismiss-and-resurface logic: shown once, then only returning when new content exists. It remains in production, unchanged, years later.",
+      "Worked in a paired-programming team on bug fixes, testing and release process improvements.",
     ],
     stack: ["ASP.NET", "C#", "SQL Stored Procedures", "REST APIs", "Azure DevOps"],
   },
   {
     hash: "c04d9e2",
     company: "WeThinkCode_",
-    role: "Technical Assistant & Mentor",
-    start: "2020",
-    end: "2021",
+    role: "Technical Assistant & Student Mentor",
+    start: "2020-08",
+    end: "2021-05",
     summary:
-      "Supported students on WeThinkCode_'s software development programme, helping them get unstuck without handing them the answer.",
+      "Supported the technical team and mentored incoming students on WeThinkCode_'s software development programme, helping them get unstuck without handing them the answer.",
     points: [
-      "Helped students work through programming concepts and practical exercises, explaining technical ideas in clear, practical terms.",
-      "Guided students through debugging their own code: reading errors, isolating the problem and testing their assumptions.",
+      "Supported the technical team and mentored incoming students through debugging, code review and project delivery.",
+      "Ran campus COVID-19 screening and symptom protocol during the pandemic.",
       "Encouraged independent problem-solving by asking the questions that lead to an answer rather than giving it away.",
       "Supported onboarding for new students and helped keep the learning environment collaborative.",
     ],
-    focus: ["Mentorship", "Technical Communication", "Debugging", "Onboarding"],
+    focus: ["Mentorship", "Technical Communication", "Debugging", "Code Review", "Onboarding"],
   },
   {
     hash: "0001init",
     company: "WeThinkCode_",
-    role: "Developer Intern",
-    start: "2019",
-    end: "2019",
-    summary: "Where my professional career started: building working software for real users.",
+    role: "Full-Stack Developer (Internship)",
+    start: "2019-02",
+    end: "2019-05",
+    summary: "Where my professional career started: co-building working software for real users.",
     points: [
-      "Built Staff Views, an internal system that aggregated student data into a single, unified interface for staff.",
+      "Co-built Staff Views, an internal dashboard that consolidates student records from several separate systems into one editable interface, removing the need to update each system by hand.",
       "Gained hands-on experience of the full development process, from understanding what staff needed to delivering a working tool.",
     ],
     focus: ["Internal Tooling", "Data Aggregation"],
@@ -180,7 +260,7 @@ export const education = [
     name: "WeThinkCode",
     url: "https://wethinkcode.co.za/",
     qualification: "MICT SETA NQF Level 5",
-    field: "Computer Programming",
+    field: "Information Systems",
     dates: "2018 – 2020",
     skills: ["C", "C++", "Java", "PHP", "Angular", "Bash", "Makefile", "Docker", "Object-Oriented Programming", "Full-Stack Development"],
   },
@@ -193,23 +273,23 @@ export const education = [
 export const stackGroups = [
   {
     label: "languages",
-    skills: ["TypeScript", "JavaScript", "PHP", "C#", "Dart", "Kotlin", "Python", "Java", "C", "C++"],
+    skills: ["TypeScript", "JavaScript", "PHP", "C#", "SQL", "Dart", "Kotlin", "Python", "Java", "C", "C++"],
   },
   {
     label: "frameworks",
-    skills: ["Laravel", "Angular", "React", ".NET", "Flutter", "Compose Multiplatform", "Node.js", "Express", "Tailwind CSS", "Riverpod", "RxJS", "GSAP", "Remotion"],
+    skills: ["Laravel", "Angular", "React", ".NET", "ASP.NET Core", "REST APIs", "HTML", "CSS/SCSS", "Bootstrap", "ngx-bootstrap", "Flutter", "Compose Multiplatform", "Node.js", "Express", "Tailwind CSS", "Riverpod", "RxJS", "GSAP", "Remotion"],
   },
   {
     label: "data",
-    skills: ["PostgreSQL", "MySQL", "SQLite", "Redis", "MongoDB", "Drift"],
+    skills: ["PostgreSQL", "SQL Server", "MySQL", "SQLite", "Redis", "MongoDB", "Stored Procedures", "Drift"],
   },
   {
     label: "infra",
-    skills: ["Docker", "Docker Compose", "Nginx", "Linux", "Git", "GitHub", "Azure DevOps", "Laravel Horizon"],
+    skills: ["Docker", "Docker Compose", "Nginx", "Linux", "Git", "GitHub", "Bitbucket", "Azure DevOps", "CI/CD", "Laravel Horizon"],
   },
   {
     label: "tooling",
-    skills: ["Vite", "ML Kit", "PHPUnit", "Vitest", "Postman", "Google Play Console", "Jira"],
+    skills: ["Vite", "ML Kit", "PHPUnit", "Vitest", "Postman", "Sequel Ace", "Google Play Console", "Jira", "Confluence", "Agile/Scrum", "Peer Code Review", "Manual Regression", "Release Testing", "AI-Assisted Dev (Cursor)"],
   },
 ];
 
@@ -234,6 +314,14 @@ export const projects = [
     link: { label: "view source", href: "https://github.com/OnweEmmanuel/kepa-site" },
   },
   {
+    title: "InfoDocs",
+    badge: "Platform · 2024–26",
+    url: "infodocs.co.za",
+    shot: "api",
+    description: "API endpoints, features, and UI for a company-secretarial SaaS. Data integrity first.",
+    link: { label: "visit infodocs", href: "https://infodocs.co.za/" },
+  },
+  {
     title: "Habivelo",
     badge: "Laravel API · discontinued",
     url: "github › habivelo",
@@ -241,14 +329,6 @@ export const projects = [
     description:
       "A full-stack application built to explore practical backend engineering and application architecture: a Laravel REST API, PostgreSQL, authentication and an API-integrated frontend, with all 43 routes documented, backend tests, and Docker for local development.",
     link: { label: "view source", href: "https://github.com/OnweEmmanuel/habivelo" },
-  },
-  {
-    title: "InfoDocs",
-    badge: "Platform · 2024–26",
-    url: "infodocs.co.za",
-    shot: "api",
-    description: "API endpoints, features, and UI for a company-secretarial SaaS. Data integrity first.",
-    link: { label: "visit infodocs", href: "https://infodocs.co.za/" },
   },
   {
     title: "EasyCrypto",

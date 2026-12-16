@@ -24,8 +24,8 @@ export default function Hero() {
 
       <div className="wrap hero-grid">
         <div>
-          <span className="status-tag">
-            <i></i>open to remote opportunities worldwide
+          <span className="status-tag" title={location.summary}>
+            <i></i>{location.availability}
           </span>
           <h1 aria-label="Emmanuel Onwe">
             <span className="line" aria-hidden="true">
@@ -37,7 +37,7 @@ export default function Hero() {
             </span>
           </h1>
           <p className="lede">
-            Full-stack engineer. I build web apps and business sites that{" "}
+            Full-stack engineer across .NET, Laravel and Angular. I build web apps and business sites that{" "}
             <span className="highlight">actually ship</span>
           </p>
           <div className="btns">
@@ -53,9 +53,6 @@ export default function Hero() {
         <div className="stage" aria-hidden="true">
           <div className="blob"></div>
           <CodeEditor />
-          <div className="sticker" style={{ right: -6, bottom: 44, "--r": "6deg" }}>
-            since 2019
-          </div>
           <div
             className="sticker"
             style={{ left: -14, top: 30, background: "var(--cream)", "--r": "-8deg" }}

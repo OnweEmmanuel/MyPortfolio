@@ -1,4 +1,4 @@
-import { EMAIL } from "../data.js";
+import { EMAIL, PHONE, PHONE_HREF } from "../data.js";
 import MailLink from "./MailLink.jsx";
 import Reveal from "./Reveal.jsx";
 import Terminal from "./Terminal.jsx";
@@ -7,7 +7,7 @@ export default function Contact() {
   return (
     <section className="block contact" id="contact">
       <span className="ghost-text" aria-hidden="true">
-        hello()
+        Emmanuel
       </span>
       <div className="wrap">
         <Reveal as="h2">
@@ -15,8 +15,11 @@ export default function Contact() {
           <br />
           something <em>loud</em>
         </Reveal>
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="contact-links">
           <MailLink className="contact-email">{EMAIL} ↗</MailLink>
+          <a className="contact-email" href={PHONE_HREF}>
+            {PHONE} ↗
+          </a>
         </Reveal>
         <Reveal delay={0.15}>
           <Terminal />

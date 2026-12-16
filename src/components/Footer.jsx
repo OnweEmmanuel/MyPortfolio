@@ -8,7 +8,8 @@ export default function Footer() {
           © {new Date().getFullYear()} <b>emmanuel.onwe</b>, built with React
         </span>
         <span>
-          based in <b>{location.country}</b> · open to remote opportunities worldwide
+          based in <b>{location.country}</b> ({location.timezone}) · available for EU and UK business hours · open to
+          remote
         </span>
       </div>
     </footer>
