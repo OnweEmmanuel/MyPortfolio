@@ -1,6 +1,6 @@
 # Emmanuel Onwe — Portfolio
 
-Personal portfolio for **Emmanuel Onwe**, a full-stack software engineer. Based in Nigeria and open to remote opportunities worldwide.
+Personal portfolio for **Emmanuel Onwe**, a full-stack engineer (.NET, Laravel, Angular, TypeScript). Based in Nigeria (WAT, UTC+1), available for EU and UK business hours and open to remote.
 
 It's a single-page React site with a bold, playful developer theme: a self-typing code editor, scroll-driven animation, and a terminal visitors can actually type into.
 
@@ -19,8 +19,10 @@ It's a single-page React site with a bold, playful developer theme: a self-typin
 | **Projects** | Browser-window cards that tilt toward the mouse. Clicking a card opens the project. |
 | **Services** | What I build: each service with who it suits, what's included and the stack used. |
 | **Side quests** | The fun bit: hobbies as game achievement cards (CODM, Clash of Clans, anime, manga, bowling, mini golf), each with a joke stat bar. |
+| **Languages** | Colourful language cards: English, Yoruba heritage, Yala from Cross River State, anime-taught Japanese and Blue Exorcist German. |
 | **Website invite** | A short "need a website like this?" note, illustrated with cash, a card and a paid invoice, that leads to email. |
-| **Contact** | Email link and a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
+| **References** | Referee cards with portraits and contact numbers. |
+| **Contact** | Email, phone and a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
 
 People who have "reduce motion" turned on in their device settings get a still version of the site.
 
@@ -60,6 +62,8 @@ Almost all text lives in [`src/data.js`](src/data.js), so most updates don't tou
 | To change… | Edit in `src/data.js` |
 | --- | --- |
 | Location (hero sticker, terminal, footer) | `location` |
+| Languages | `languages` |
+| References | `references` |
 | Jobs | `experience` (set `head: true` on your current role) |
 | Schools | `education` |
 | Skills in the orbit | `stackRings` (`"hot"` makes a chip orange, `"yel"` makes it yellow) |
@@ -102,7 +106,7 @@ MyPortfolio/
 │       ├── Nav.jsx, Cursor.jsx, ScrollProgress.jsx
 │       ├── Marquee.jsx, Statement.jsx
 │       ├── Experience.jsx, Education.jsx, Stack.jsx
-│       ├── Projects.jsx, Services.jsx, SideQuests.jsx
+│       ├── Projects.jsx, Services.jsx, SideQuests.jsx, Languages.jsx, References.jsx
 │       ├── WebsiteInvite.jsx
 │       ├── Contact.jsx, Terminal.jsx, MailLink.jsx, Footer.jsx
 │       └── Reveal.jsx, BlockHead.jsx   # shared: scroll-in animation, section heading
