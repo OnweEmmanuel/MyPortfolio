@@ -235,6 +235,15 @@ export const projects = [
     link: { label: "view source", href: "https://github.com/OnweEmmanuel/kepa-site" },
   },
   {
+    title: "Habivelo",
+    badge: "Laravel API · discontinued",
+    url: "github › habivelo",
+    shot: "habivelo",
+    description:
+      "A full-stack application built to explore practical backend engineering and application architecture: a Laravel REST API, PostgreSQL, authentication and an API-integrated frontend, with all 43 routes documented, backend tests, and Docker for local development.",
+    link: { label: "view source", href: "https://github.com/OnweEmmanuel/habivelo" },
+  },
+  {
     title: "InfoDocs",
     badge: "Platform · 2024–26",
     url: "infodocs.co.za",

@@ -166,6 +166,18 @@ function Shot({ type }) {
     );
   }
 
+  if (type === "habivelo") {
+    return (
+      <div className="shot shot-habivelo">
+        <img
+          src={`${import.meta.env.BASE_URL}assets/habivelo/dashboard.jpg`}
+          alt=""
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+
   if (type === "portfolio") {
     return (
       <div className="shot shot-portfolio">

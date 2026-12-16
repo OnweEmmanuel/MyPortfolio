@@ -1807,6 +1807,18 @@ header[id] {
   color: #9aa0a9;
 }
 
+.shot-habivelo {
+  background: var(--green-xdk);
+}
+
+.shot-habivelo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
 .shot-portfolio {
   background: var(--cream);
 }
