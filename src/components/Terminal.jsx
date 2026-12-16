@@ -27,8 +27,7 @@ const COMMANDS = {
   whoami: () => "Emmanuel Onwe, full-stack engineer. Building for the web since 2019.",
   location: () => (
     <>
-      built my career in {location.from}, moving back to <span className="y">{location.to}</span>. Open to projects
-      anywhere in the world.
+      based in <span className="y">{location.country}</span>. Open to remote opportunities worldwide.
     </>
   ),
   stack: () => "laravel · .net · react · angular · flutter · kotlin · typescript · postgresql · mysql · redis · docker",

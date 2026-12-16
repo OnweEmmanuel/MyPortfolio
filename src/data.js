@@ -6,10 +6,9 @@ export const GITHUB_URL = "https://github.com/OnweEmmanuel";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/emmanuel-onwe-97355a184/";
 
 export const location = {
-  from: "Cape Town",
-  to: "Lagos",
-  route: "CPT → LOS",
-  summary: "Cape Town → Lagos · working worldwide",
+  country: "Nigeria",
+  sticker: "based in Nigeria",
+  summary: "Based in Nigeria. Open to remote opportunities worldwide.",
 };
 
 // Nav links, in page order; each id matches a section on the homepage.

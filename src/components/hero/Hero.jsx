@@ -25,7 +25,7 @@ export default function Hero() {
       <div className="wrap hero-grid">
         <div>
           <span className="status-tag">
-            <i></i>open to projects worldwide
+            <i></i>open to remote opportunities worldwide
           </span>
           <h1 aria-label="Emmanuel Onwe">
             <span className="line" aria-hidden="true">
@@ -59,9 +59,9 @@ export default function Hero() {
           <div
             className="sticker"
             style={{ left: -14, top: 30, background: "var(--cream)", "--r": "-8deg" }}
-            title={`Moving from ${location.from} to ${location.to}`}
+            title={location.summary}
           >
-            {location.route}
+            {location.sticker}
           </div>
         </div>
       </div>
