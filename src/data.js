@@ -19,37 +19,33 @@ export const location = {
 export const languages = [
   {
     name: "English",
+    hello: "hey!",
     level: "native",
     tag: "everyday mode",
-    theme: "english",
-    word: "English",
     note: "Native. My everyday language for work, docs, debugging and terrible jokes.",
     tokens: ["hello", "ship it", "let's build"],
   },
   {
     name: "Yoruba",
+    hello: "Báwo ni?",
     level: "intermediate",
     tag: "heritage",
-    theme: "yoruba",
-    word: "Yorùbá",
     note: "My heritage language and a big part of who I am. Intermediate, and still growing with it.",
     tokens: ["Ẹ káàbọ̀ — welcome", "Báwo ni? — how are you", "Ẹ ṣé — thank you"],
   },
   {
     name: "Yala",
+    hello: "gbole/agbolehi",
     level: "heritage",
     tag: "dad's language · Cross River",
-    theme: "yala",
-    word: "Yala",
     note: "My dad's language from Cross River State. I don't know a single word yet — but it's my heritage, so it belongs here.",
     tokens: ["Cross River State", "my dad's language", "0 words so far"],
   },
   {
     name: "Japanese",
+    hello: "konnichiwa",
     level: "anime-taught",
     tag: "One Piece energy",
-    theme: "japanese",
-    word: "Nihongo",
     note: "Easy, speakable phrases picked up from anime — One Piece is the big one.",
     tokens: [
       "ohayou gozaimasu — good morning",
@@ -60,10 +56,9 @@ export const languages = [
   },
   {
     name: "German",
+    hello: "Hallo!",
     level: "basic",
     tag: "Blue Exorcist",
-    theme: "german",
-    word: "Deutsch",
     note: "Greetings and numbers 1–10, learned from Blue Exorcist. The anime did the teaching.",
     tokens: ["Hallo", "Guten Morgen", "Danke"],
     numbers: ["eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"],
@@ -79,7 +74,6 @@ export const references = [
     company: "InfoDocs",
     phone: "+27 82 467 6691",
     photo: "joshua-alexander.jpg",
-    theme: "infodocs",
   },
   {
     name: "Don Kruger",
@@ -87,7 +81,6 @@ export const references = [
     company: "EasyCrypto",
     phone: "+27 84 555 3333",
     photo: "don-kruger.jpg",
-    theme: "easycrypto",
   },
   {
     name: "Buddy Kassim",
@@ -95,62 +88,99 @@ export const references = [
     company: "WeThinkCode_",
     phone: "+27 84 915 3908",
     photo: "buddy-kassim.jpg",
-    theme: "wethinkcode",
   },
 ];
 
 // Nav links, in page order; each id matches a section on the homepage.
 export const navItems = [
-  { id: "work", label: "work" },
-  { id: "education", label: "education" },
-  { id: "stack", label: "stack" },
   { id: "projects", label: "projects" },
-  { id: "services", label: "services" },
+  { id: "work", label: "work" },
+  { id: "services", label: "capabilities" },
+  { id: "stack", label: "stack" },
+  { id: "education", label: "education" },
+  { id: "references", label: "refs" },
   { id: "side-quests", label: "fun" },
   { id: "languages", label: "langs" },
-  { id: "references", label: "refs" },
   { id: "contact", label: "contact" },
 ];
 
 // Token types: k = keyword, f = name/function, s = string, p = plain, c = comment
 export const editorSnippets = [
   {
-    file: "profile.py",
-    run: "python profile.py",
-    output: "✓ engineer ready to ship",
+    label: "Node.js",
+    file: "company-sync.ts",
     tokens: [
-      ["k", "class "], ["f", "Engineer"], ["p", ":\n    name  = "], ["s", '"Emmanuel Onwe"'],
-      ["p", "\n    stack = ["], ["s", '"Laravel"'], ["p", ", "], ["s", '".NET"'], ["p", ", "], ["s", '"React"'],
-      ["p", "]\n\n    "], ["k", "def "], ["f", "ship"], ["p", "(self, idea):\n        "],
-      ["k", "return "], ["f", "deploy"], ["p", "(idea)  "], ["c", "# always"],
+      ["f", "app.post"], ["p", "("], ["s", '"/api/companies/sync"'], ["p", ", "], ["k", "async"],
+      ["p", " (req, res, next) => {\n  "], ["k", "const"], ["p", " { registrationNumber } = req.body;\n  "],
+      ["k", "if"], ["p", " (!registrationNumber) {\n    "], ["k", "return"], ["p", " res."], ["f", "status"],
+      ["p", "(400)\n      ."], ["f", "json"], ["p", "({ error: "], ["s", '"Registration number required"'],
+      ["p", " });\n  }\n\n  "], ["k", "try"], ["p", " {\n    "], ["k", "const"],
+      ["p", " company = "], ["k", "await"], ["p", " registry."], ["f", "fetch"],
+      ["p", "(registrationNumber);\n    "], ["k", "const"], ["p", " saved = "], ["k", "await"],
+      ["p", " companies."], ["f", "upsert"], ["p", "(company);\n    res."], ["f", "json"],
+      ["p", "({ id: saved.id, status: "], ["s", '"synced"'], ["p", " });\n  } "], ["k", "catch"],
+      ["p", " (error) {\n    "], ["k", "next"], ["p", "(error);\n  }\n});"],
     ],
   },
   {
-    file: "Engineer.php",
-    run: "php artisan ship",
-    output: "✓ 4 features deployed · 0 bugs",
+    label: ".NET",
+    file: "Tickets.cs",
     tokens: [
-      ["k", "final class "], ["f", "Engineer "], ["k", "extends "], ["f", "Human"],
-      ["p", "\n{\n    "], ["k", "public function "], ["f", "build"], ["p", "("], ["f", "Idea "],
-      ["p", "$idea): "], ["f", "Product"], ["p", "\n    {\n        "], ["k", "return "], ["p", "$idea->"],
-      ["f", "design"], ["p", "()\n                    ->"], ["f", "test"], ["p", "()->"], ["f", "ship"], ["p", "();\n    }\n}"],
+      ["f", "app.MapPost"], ["p", "("], ["s", '"/api/tickets"'], ["p", ", "], ["k", "async"],
+      ["p", " (\n    "], ["f", "CreateTicketRequest"], ["p", " request, "], ["f", "AppDbContext"],
+      ["p", " db) =>\n{\n    "], ["k", "if"], ["p", " ("], ["f", "string.IsNullOrWhiteSpace"],
+      ["p", "(request.Subject))\n        "], ["k", "return"], ["p", " Results."], ["f", "BadRequest"],
+      ["p", "("], ["s", '"A subject is required."'], ["p", ");\n\n    "], ["k", "var"],
+      ["p", " ticket = "], ["k", "new"], ["f", " Ticket"], ["p", "(request.Subject, request.CustomerId);\n    db.Tickets."],
+      ["f", "Add"], ["p", "(ticket);\n    "], ["k", "await"], ["p", " db."], ["f", "SaveChangesAsync"],
+      ["p", "();\n\n    "], ["k", "return"], ["p", " Results."], ["f", "Created"],
+      ["p", "("], ["s", '$"/api/tickets/{ticket.Id}"'], ["p", ", ticket);\n});"],
+    ],
+  },
+  {
+    label: "Laravel",
+    file: "SyncCompany.php",
+    tokens: [
+      ["k", "final class"], ["f", " SyncCompany "], ["k", "implements"], ["f", " ShouldQueue"],
+      ["p", "\n{\n    "], ["k", "use"], ["f", " Queueable"], ["p", ";\n\n    "],
+      ["k", "public function"], ["f", " __construct"], ["p", "(\n        "], ["k", "private"],
+      ["f", " string"], ["p", " $registrationNumber,\n    ) {}\n\n    "], ["k", "public function"],
+      ["f", " handle"], ["p", "("], ["f", "Registry"], ["p", " $registry): "], ["f", "void"],
+      ["p", "\n    {\n        $external = $registry->"], ["f", "find"], ["p", "($this->registrationNumber);\n\n        "],
+      ["f", "DB"], ["p", "::"], ["f", "transaction"], ["p", "("], ["k", "fn"],
+      ["p", " () => "], ["f", "Company"], ["p", "::"], ["f", "updateOrCreate"], ["p", "(\n            ["],
+      ["s", "'registration_number'"], ["p", " => $external->number],\n            ["], ["s", "'name'"],
+      ["p", " => $external->name, "], ["s", "'status'"], ["p", " => $external->status],\n        ));\n    }\n}"],
+    ],
+  },
+  {
+    label: "Angular",
+    file: "company-search.ts",
+    tokens: [
+      ["k", "export class"], ["f", " CompanySearchComponent"], ["p", " {\n  "], ["k", "private"],
+      ["p", " companies = "], ["f", "inject"], ["p", "("], ["f", "CompanyService"],
+      ["p", ");\n\n  "], ["k", "readonly"], ["p", " search = "], ["k", "new"], ["f", " FormControl"],
+      ["p", "("], ["s", '""'], ["p", ", { nonNullable: "], ["k", "true"], ["p", " });\n\n  "],
+      ["k", "readonly"], ["p", " companies$ = this.search.valueChanges."], ["f", "pipe"],
+      ["p", "(\n    "], ["f", "debounceTime"], ["p", "(300),\n    "], ["f", "distinctUntilChanged"],
+      ["p", "(),\n    "], ["f", "filter"], ["p", "((term) => term.length > 1),\n    "],
+      ["f", "switchMap"], ["p", "((term) => this.companies."], ["f", "search"], ["p", "(term)),\n  );\n}"],
     ],
   },
 ];
 
-export const marqueeRows = [
-  ["Laravel", "React", ".NET", "Angular", "PHP", "TypeScript", "Python", "Docker"],
-  ["APIs that scale", "UIs that feel good", "Bugs that stay fixed", "Shipped on time"],
+export const technologyGroups = [
+  { label: "languages", skills: ["JavaScript", "TypeScript", "C#", "PHP", "Java"] },
+  { label: "backend", skills: ["Node.js", ".NET", "Laravel"] },
+  { label: "frontend", skills: ["Angular", "React"] },
+  { label: "data + cache", skills: ["MySQL", "MongoDB", "Redis"] },
+  { label: "tools", skills: ["Git", "Docker"] },
 ];
-
-// Words wrapped in *asterisks* are highlighted.
-export const statement =
-  "I turn messy business *problems* into clean, fast, *shipped* software, from the database all the way to the *button* you click.";
 
 // Career summary shown above the timeline.
 export const experienceSummary = [
   { value: "5+", label: "years building software professionally" },
-  { value: "4", label: "roles, from intern to full-stack engineer" },
+  { value: "4", label: "roles across 3 organisations, from intern to full-stack engineer" },
   { value: "2019 → 2026", label: "across fintech, SaaS and tech education" },
 ];
 
@@ -161,12 +191,13 @@ export const experience = [
   {
     hash: "a3f9c14",
     head: true,
+    dense: true,
     company: "InfoDocs",
     role: "Full-Stack Engineer",
     start: "2024-05",
     end: "2026-09",
     summary:
-      "Full-stack engineer on InfoDocs, a B2B company-secretariat platform for South African companies holding records on approximately 159,000 companies. I owned data integrity across the platform, keeping records synchronised with CIPC and multiple third-party data providers, and worked end to end across Angular and TypeScript front ends and C#/.NET and Laravel back ends.",
+      "Full-stack engineer on InfoDocs, a B2B company-secretariat platform for South African companies holding records on approximately 159,000 companies. I owned data integrity across the platform, keeping records synchronised with CIPC and multiple third-party data providers, and worked across an Angular and TypeScript frontend, a Laravel (PHP) backend and a MySQL database.",
     groups: [
       {
         title: "data integrity",
@@ -191,7 +222,7 @@ export const experience = [
         ],
       },
     ],
-    stack: ["C#", ".NET", "PHP", "Laravel", "Angular", "TypeScript", "JavaScript", "REST APIs", "SQL Server", "MySQL", "MongoDB", "Docker", "Git", "Bitbucket", "Jira", "Confluence", "Postman", "PHPUnit"],
+    stack: ["PHP", "Laravel", "Angular", "TypeScript", "JavaScript", "REST APIs", "MySQL", "Docker", "Git", "Bitbucket", "Jira", "Confluence", "Postman", "PHPUnit"],
   },
   {
     hash: "7be2101",
@@ -199,43 +230,52 @@ export const experience = [
     role: "Full-Stack Software Developer",
     start: "2021-02",
     end: "2023-11",
+    dense: true,
     summary:
-      "Full-stack software developer on EasyCrypto, a high-volume cryptocurrency exchange later integrated with EasyEquities. I worked across the stack on stored procedures and SQL, API endpoints, backend services and UI changes, in a paired-programming team.",
-    points: [
-      "Worked across the full stack on a high-volume exchange: stored procedures and SQL, API endpoints, backend services and UI changes.",
-      "Designed the login announcement modal, including its dismiss-and-resurface logic: shown once, then only returning when new content exists. It remains in production, unchanged, years later.",
-      "Worked in a paired-programming team on bug fixes, testing and release process improvements.",
+      "Full-stack software developer on EasyCrypto, a high-volume cryptocurrency exchange later integrated with EasyEquities. I worked across the stack on MySQL, stored procedures, API endpoints, backend services and UI changes, in a paired-programming team.",
+    groups: [
+      {
+        title: "full-stack & delivery",
+        points: [
+          "Worked across the full stack on a high-volume exchange: MySQL, stored procedures, API endpoints, backend services and UI changes.",
+          "Worked in a paired-programming team on bug fixes, testing and release process improvements.",
+        ],
+      },
+      {
+        title: "product & UI",
+        points: [
+          "Designed the login announcement modal, including its dismiss-and-resurface logic: shown once, then only returning when new content exists. It remains in production, unchanged, years later.",
+        ],
+      },
     ],
-    stack: ["ASP.NET", "C#", "SQL Stored Procedures", "REST APIs", "Azure DevOps"],
+    stack: ["ASP.NET", "C#", "SQL Stored Procedures", "MySQL", "REST APIs", "Azure DevOps"],
   },
   {
     hash: "c04d9e2",
     company: "WeThinkCode_",
-    role: "Technical Assistant & Student Mentor",
-    start: "2020-08",
-    end: "2021-05",
+    role: "Developer Intern · Technical Assistant & Student Mentor",
+    tenures: [
+      { role: "Technical Assistant & Student Mentor", start: "2020-08", end: "2021-05" },
+      { role: "Full-Stack Developer Internship", start: "2019-02", end: "2019-05" },
+    ],
+    dense: true,
     summary:
-      "Supported the technical team and mentored incoming students on WeThinkCode_'s software development programme, helping them get unstuck without handing them the answer.",
-    points: [
-      "Supported the technical team and mentored incoming students through debugging, code review and project delivery.",
-      "Ran campus COVID-19 screening and symptom protocol during the pandemic.",
-      "Encouraged independent problem-solving by asking the questions that lead to an answer rather than giving it away.",
-      "Supported onboarding for new students and helped keep the learning environment collaborative.",
+      "Early roles building an internal student-records tool and supporting students through debugging, code review, onboarding and project delivery.",
+    groups: [
+      {
+        title: "internal tooling",
+        points: [
+          "Co-built Staff Views, consolidating student records from separate systems into one editable interface.",
+        ],
+      },
+      {
+        title: "mentorship",
+        points: [
+          "Supported students through debugging, code review, onboarding and project delivery.",
+        ],
+      },
     ],
-    focus: ["Mentorship", "Technical Communication", "Debugging", "Code Review", "Onboarding"],
-  },
-  {
-    hash: "0001init",
-    company: "WeThinkCode_",
-    role: "Full-Stack Developer (Internship)",
-    start: "2019-02",
-    end: "2019-05",
-    summary: "Where my professional career started: co-building working software for real users.",
-    points: [
-      "Co-built Staff Views, an internal dashboard that consolidates student records from several separate systems into one editable interface, removing the need to update each system by hand.",
-      "Gained hands-on experience of the full development process, from understanding what staff needed to delivering a working tool.",
-    ],
-    focus: ["Internal Tooling", "Data Aggregation"],
+    focus: ["Internal Tooling", "Mentorship", "Debugging"],
   },
 ];
 
@@ -281,7 +321,7 @@ export const stackGroups = [
   },
   {
     label: "data",
-    skills: ["PostgreSQL", "SQL Server", "MySQL", "SQLite", "Redis", "MongoDB", "Stored Procedures", "Drift"],
+    skills: ["PostgreSQL", "MySQL", "SQLite", "Redis", "MongoDB", "Stored Procedures", "Drift"],
   },
   {
     label: "infra",
@@ -387,6 +427,7 @@ export const sideQuests = [
   {
     tag: "BR main",
     title: "Call of Duty: Mobile",
+    icon: "🔫",
     text: "Battle Royale main, but I'll happily run Multiplayer too. I don't lose, I get lagged. Every win is pure skill; every death is my Wi-Fi's fault. Science.",
     facts: [`IGN: ${CODM_USERNAME}`, "21× Legendary BR", "7× Legendary MP"],
     stat: { label: "Blaming the ping", value: 97 },
@@ -394,6 +435,7 @@ export const sideQuests = [
   {
     tag: "Since 2019",
     title: "Clash of Clans",
+    icon: "🏰",
     text: "Building since 2019, with a 'strategic break' in the middle. Now at Town Hall 17, still upgrading walls. The only roadmap I've seen that's longer than enterprise software.",
     facts: ["Town Hall 17", "Dragons", "Balloons", "Lightning spells"],
     stat: { label: "Free builders", value: 0 },
@@ -401,6 +443,7 @@ export const sideQuests = [
   {
     tag: "Anime",
     title: "One Piece → Black Clover",
+    icon: "🏴‍☠️",
     text: "All-time favourite: One Piece. 1,000+ episodes and somehow still too short. Currently on Black Clover: a guy with zero magic screams his way to the top. That's also my debugging strategy.",
     facts: ["Favourite: One Piece", "Watching: Black Clover"],
     stat: { label: "Belief the One Piece is real", value: 100 },
@@ -408,6 +451,7 @@ export const sideQuests = [
   {
     tag: "Chapter addict",
     title: "Manga & manhwa",
+    icon: "📚",
     text: "Currently reading Overgeared and Tower of God. Team Urek Mazino, obviously. I read faster than they release, and cliffhangers should be a punishable offence.",
     facts: ["Overgeared", "Tower of God", "Urek Mazino supremacy"],
     stat: { label: "Patience for next chapter", value: 4 },
@@ -415,6 +459,7 @@ export const sideQuests = [
   {
     tag: "Undefeated-ish",
     title: "Bowling",
+    icon: "🎳",
     text: "I'm actually good at this one. I almost always win, so the occasional gutter ball is really just me being kind to everyone else.",
     facts: ["High score: 130+", "Almost always wins"],
     stat: { label: "Win rate (allegedly)", value: 90 },
@@ -422,51 +467,39 @@ export const sideQuests = [
   {
     tag: "Just for fun",
     title: "Mini golf",
+    icon: "⛳",
     text: "Not good. Don't care. I have the most fun on the course while losing to people who 'never play'. Also, the windmill hole is rigged.",
     facts: ["Skill: questionable", "Fun: maxed out"],
     stat: { label: "Actual skill", value: 25 },
   },
 ];
 
-// `includes` is what the client gets; `goodFor` says who it suits.
 export const services = [
   {
-    title: "Business websites",
-    pitch: "Fast, modern websites that help small businesses and professionals get found, look credible and turn visitors into enquiries.",
+    title: "Full-stack product development",
+    pitch: "Build and improve features across the frontend, API and database, within an existing product architecture.",
     includes: [
-      "A custom design built around your brand, not a stock template",
-      "Responsive layouts that work on phones, tablets and desktops",
-      "Contact and enquiry forms that land in your inbox",
-      "SEO basics: clear page titles, descriptions and fast load times",
-      "Domain, hosting and deployment set up for you",
+      "New product features and internal workflows",
+      "Angular or React interfaces backed by REST APIs",
+      "Application logic and supporting database changes",
     ],
-    goodFor: "Small businesses, freelancers and personal brands",
-    stack: ["React", "Laravel", "HTML & CSS", "JavaScript"],
   },
   {
-    title: "Web applications",
-    pitch: "Custom software built around how your business actually works, from the database and API through to the screens your team uses every day.",
+    title: "APIs, integrations & data integrity",
+    pitch: "Connect systems and keep their data consistent, traceable and safe to change.",
     includes: [
-      "Dashboards, client portals and internal tools",
-      "REST APIs and integrations with the services you already use",
-      "Database design that keeps your data consistent",
-      "Background jobs and queues for slow or heavy work",
-      "User accounts, roles and permissions",
+      "REST API endpoints and third-party integrations",
+      "Data synchronisation, validation and change provenance",
+      "Reporting and workflows built around shared data",
     ],
-    goodFor: "Teams outgrowing spreadsheets and startups building a product",
-    stack: ["Laravel", "ASP.NET / C#", "Angular", "React", "MySQL", "Redis"],
   },
   {
-    title: "Fixes & maintenance",
-    pitch: "Keep an existing application healthy: bugs traced to their cause, slow pages made faster and code that is safer to change.",
+    title: "Maintaining & improving existing systems",
+    pitch: "Work through real production code to fix defects, improve behaviour and make future changes safer.",
     includes: [
-      "Bug investigation and root-cause fixes, not quick patches",
-      "Performance work on slow pages and database queries",
-      "Framework and dependency upgrades",
-      "New features added to an existing codebase",
-      "Documentation so the next developer is not starting blind",
+      "Root-cause debugging and regression testing",
+      "Performance and database-query improvements",
+      "Framework upgrades, documentation and peer review",
     ],
-    goodFor: "Apps whose original developer has moved on, or teams with a backlog",
-    stack: ["PHP / Laravel", ".NET", "Angular", "MySQL", "Docker"],
   },
 ];

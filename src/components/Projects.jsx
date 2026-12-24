@@ -223,8 +223,8 @@ function ProjectWindow({ project, index }) {
       return;
     }
     const rect = event.currentTarget.getBoundingClientRect();
-    tiltY.set(((event.clientX - rect.left) / rect.width - 0.5) * 10);
-    tiltX.set(-((event.clientY - rect.top) / rect.height - 0.5) * 10);
+    tiltY.set(((event.clientX - rect.left) / rect.width - 0.5) * 6);
+    tiltX.set(-((event.clientY - rect.top) / rect.height - 0.5) * 6);
   };
 
   const handleLeave = () => {
@@ -236,10 +236,10 @@ function ProjectWindow({ project, index }) {
     <motion.article
       className="win"
       style={{ rotateX, rotateY }}
-      initial={reduceMotion ? false : { opacity: 0, y: 60 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1], delay: (index % 2) * 0.12 }}
+      transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: (index % 3) * 0.08 }}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
     >
@@ -262,7 +262,7 @@ function ProjectWindow({ project, index }) {
             href={project.link.href}
             {...(project.link.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           >
-            {project.link.label} <span aria-hidden="true">→</span>
+            {project.link.label}
           </a>
         )}
       </div>
@@ -274,7 +274,7 @@ export default function Projects() {
   return (
     <section className="block projects" id="projects">
       <div className="wrap">
-        <BlockHead title="Projects" cmd="ls ~/work" cmdClassName="yellow" />
+        <BlockHead title="Projects" cmd="ls ~/work" />
         <div className="project-grid">
           {projects.map((project, i) => (
             <ProjectWindow key={project.title} project={project} index={i} />

@@ -10,7 +10,7 @@ export default function Education() {
         learn()
       </span>
       <div className="wrap">
-        <BlockHead title="Education" cmd="cat education.log" cmdClassName="yellow" />
+        <BlockHead title="Education" cmd="cat education.log" />
         <div className="edu-grid">
           {education.map((school, i) => (
             <Reveal
@@ -24,10 +24,7 @@ export default function Education() {
               aria-label={`${school.name}: ${school.qualification} (opens their website)`}
             >
               <span className="edu-code">EDU_{padIndex(i)}</span>
-              <h3>
-                {school.name}
-                <span aria-hidden="true">↗</span>
-              </h3>
+              <h3>{school.name}</h3>
               <p>{school.qualification}</p>
               <p className="edu-dates">
                 {school.field} · {school.dates}

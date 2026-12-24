@@ -1,9 +1,7 @@
 import { useEffect } from "react";
 import Nav from "./components/Nav.jsx";
-import ScrollProgress from "./components/ScrollProgress.jsx";
 import Hero from "./components/hero/Hero.jsx";
-import Marquee from "./components/Marquee.jsx";
-import Statement from "./components/Statement.jsx";
+import TechnologyTicker from "./components/TechnologyTicker.jsx";
 import Experience from "./components/Experience.jsx";
 import Education from "./components/Education.jsx";
 import Stack from "./components/Stack.jsx";
@@ -11,7 +9,6 @@ import Projects from "./components/Projects.jsx";
 import Services from "./components/Services.jsx";
 import SideQuests from "./components/SideQuests.jsx";
 import Languages from "./components/Languages.jsx";
-import WebsiteInvite from "./components/WebsiteInvite.jsx";
 import References from "./components/References.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
@@ -71,22 +68,19 @@ export default function App() {
 
   return (
     <>
-      <ScrollProgress />
       <Nav />
 
       <main>
         <Hero />
-        <Marquee />
-        <Statement />
-        <Experience />
-        <Education />
-        <Stack />
+        <TechnologyTicker />
         <Projects />
+        <Experience />
         <Services />
+        <Stack />
+        <Education />
+        <References />
         <SideQuests />
         <Languages />
-        <WebsiteInvite />
-        <References />
         <Contact />
       </main>
 

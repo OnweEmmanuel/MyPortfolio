@@ -276,7 +276,7 @@ function ChipPile() {
         </ul>
         {!reduceMotion && (
           <button type="button" className="pile-again" onClick={() => setDrop((n) => n + 1)}>
-            ↻ drop again
+            drop again
           </button>
         )}
       </div>
@@ -314,28 +314,38 @@ export default function Stack() {
   return (
     <section className="block stack" id="stack">
       <div className="wrap">
-        <BlockHead title="The stack" cmd="package.json" cmdClassName="yellow" />
+        <BlockHead title="The stack" cmd="package.json" />
         <div className="stack-grid">
           <Reveal className="pile-col">
             <ChipPile />
           </Reveal>
-          <Reveal as="pre" className="pkg" delay={0.15} aria-label="Tech stack written as a package.json file">
-            <span className="p">{"{"}</span>
-            {"\n  "}<span className="k">"name"</span>: <span className="s">"emmanuel-onwe"</span>,
-            {"\n  "}<span className="k">"version"</span>: <span className="s">"7.0.0"</span>, <span className="p">// years in</span>
-            {"\n  "}<span className="k">"dependencies"</span>: <span className="p">{"{"}</span>
-            {"\n    "}<span className="k">"laravel"</span>: <span className="s">"^13"</span>, <span className="k">"dotnet"</span>: <span className="s">"^8"</span>,
-            {"\n    "}<span className="k">"react"</span>: <span className="s">"^19"</span>, <span className="k">"angular"</span>: <span className="s">"^22"</span>,
-            {"\n    "}<span className="k">"flutter"</span>: <span className="s">"^3"</span>, <span className="k">"kotlin"</span>: <span className="s">"^2"</span>,
-            {"\n    "}<span className="k">"typescript"</span>: <span className="s">"^5"</span>, <span className="k">"tailwindcss"</span>: <span className="s">"^4"</span>,
-            {"\n    "}<span className="k">"postgresql"</span>: <span className="s">"*"</span>, <span className="k">"mysql"</span>: <span className="s">"*"</span>,
-            {"\n    "}<span className="k">"redis"</span>: <span className="s">"*"</span>, <span className="k">"docker"</span>: <span className="s">"*"</span>,
-            {"\n    "}<span className="k">"remotion"</span>: <span className="s">"^4"</span>
-            {"\n  "}<span className="p">{"}"}</span>,
-            {"\n  "}<span className="k">"scripts"</span>: <span className="p">{"{"}</span>
-            {"\n    "}<span className="k">"hire"</span>: <span className="o">"email cyberkuv@gmail.com"</span>
-            {"\n  "}<span className="p">{"}"}</span>
-            {"\n"}<span className="p">{"}"}</span>
+          <Reveal className="pkg-card" delay={0.15}>
+            <div className="pkg-bar">
+              <div className="window-dots" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+              <span>package.json</span>
+            </div>
+            <pre className="pkg" aria-label="Tech stack written as a package.json file">
+              <span className="p">{"{"}</span>
+              {"\n  "}<span className="k">"name"</span>: <span className="s">"emmanuel-onwe"</span>,
+              {"\n  "}<span className="k">"version"</span>: <span className="s">"7.0.0"</span>, <span className="p">// years in</span>
+              {"\n  "}<span className="k">"dependencies"</span>: <span className="p">{"{"}</span>
+              {"\n    "}<span className="k">"laravel"</span>: <span className="s">"^13"</span>, <span className="k">"dotnet"</span>: <span className="s">"^8"</span>,
+              {"\n    "}<span className="k">"react"</span>: <span className="s">"^19"</span>, <span className="k">"angular"</span>: <span className="s">"^22"</span>,
+              {"\n    "}<span className="k">"flutter"</span>: <span className="s">"^3"</span>, <span className="k">"kotlin"</span>: <span className="s">"^2"</span>,
+              {"\n    "}<span className="k">"typescript"</span>: <span className="s">"^5"</span>, <span className="k">"tailwindcss"</span>: <span className="s">"^4"</span>,
+              {"\n    "}<span className="k">"postgresql"</span>: <span className="s">"*"</span>, <span className="k">"mysql"</span>: <span className="s">"*"</span>,
+              {"\n    "}<span className="k">"redis"</span>: <span className="s">"*"</span>, <span className="k">"docker"</span>: <span className="s">"*"</span>,
+              {"\n    "}<span className="k">"remotion"</span>: <span className="s">"^4"</span>
+              {"\n  "}<span className="p">{"}"}</span>,
+              {"\n  "}<span className="k">"scripts"</span>: <span className="p">{"{"}</span>
+              {"\n    "}<span className="k">"hire"</span>: <span className="o">"email cyberkuv@gmail.com"</span>
+              {"\n  "}<span className="p">{"}"}</span>
+              {"\n"}<span className="p">{"}"}</span>
+            </pre>
           </Reveal>
         </div>
       </div>

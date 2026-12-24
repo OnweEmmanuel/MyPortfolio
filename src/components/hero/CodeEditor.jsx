@@ -1,73 +1,30 @@
-import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useId, useRef, useState } from "react";
 import { editorSnippets } from "../../data.js";
 
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-// Renders the first `typed` characters of a snippet, keeping each token's colour.
-function TypedCode({ tokens, typed }) {
-  let remaining = typed;
-  return tokens.map(([type, text], i) => {
-    if (remaining <= 0) {
-      return null;
-    }
-    const visible = text.slice(0, remaining);
-    remaining -= text.length;
-    return (
-      <span key={i} className={`tok-${type}`}>
-        {visible}
-      </span>
-    );
-  });
-}
-
-// An editor that types out each snippet, "runs" it in the terminal strip, then moves to the next.
 export default function CodeEditor() {
-  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
-  const [typed, setTyped] = useState(0);
-  const [command, setCommand] = useState("");
-  const [output, setOutput] = useState("");
-
-  useEffect(() => {
-    let cancelled = false;
-
-    (async () => {
-      for (let i = 0; !cancelled; i++) {
-        const snippet = editorSnippets[i % editorSnippets.length];
-        const length = snippet.tokens.reduce((sum, [, text]) => sum + text.length, 0);
-        setIndex(i % editorSnippets.length);
-        setCommand("");
-        setOutput("");
-
-        if (reduceMotion) {
-          setTyped(length);
-        } else {
-          for (let n = 0; n <= length && !cancelled; n++) {
-            setTyped(n);
-            await wait(26 + Math.random() * 30);
-          }
-        }
-
-        await wait(600);
-        for (let n = 0; n <= snippet.run.length && !cancelled; n++) {
-          setCommand(snippet.run.slice(0, n));
-          await wait(reduceMotion ? 0 : 45);
-        }
-        await wait(450);
-        if (!cancelled) {
-          setOutput(snippet.output);
-        }
-        await wait(3000);
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [reduceMotion]);
-
+  const tabRefs = useRef([]);
+  const id = useId();
   const snippet = editorSnippets[index];
+
+  const selectTab = (nextIndex, moveFocus = false) => {
+    setIndex(nextIndex);
+    if (moveFocus) {
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const handleKeyDown = (event, currentIndex) => {
+    let nextIndex;
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % editorSnippets.length;
+    if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + editorSnippets.length) % editorSnippets.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = editorSnippets.length - 1;
+    if (nextIndex === undefined) return;
+
+    event.preventDefault();
+    selectTab(nextIndex, true);
+  };
 
   return (
     <div className="editor">
@@ -77,19 +34,44 @@ export default function CodeEditor() {
           <i></i>
           <i></i>
         </div>
-        {editorSnippets.map((s) => (
-          <span key={s.file} className={`editor-tab${s === snippet ? " on" : ""}`}>
-            {s.file}
-          </span>
-        ))}
+        <div className="editor-tabs" role="tablist" aria-label="Technology code examples">
+          {editorSnippets.map((item, i) => (
+            <button
+              key={item.file}
+              ref={(element) => (tabRefs.current[i] = element)}
+              id={`${id}-tab-${i}`}
+              className={`editor-tab${i === index ? " on" : ""}`}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              aria-controls={`${id}-panel`}
+              tabIndex={i === index ? 0 : -1}
+              onClick={() => selectTab(i)}
+              onKeyDown={(event) => handleKeyDown(event, i)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
-      <pre className="editor-code" aria-label={`Code sample: ${snippet.file}`}>
-        <TypedCode tokens={snippet.tokens} typed={typed} />
-        <span className="caret" aria-hidden="true"></span>
+      <pre
+        id={`${id}-panel`}
+        className="editor-code"
+        role="tabpanel"
+        aria-labelledby={`${id}-tab-${index}`}
+        tabIndex={0}
+      >
+        <code aria-label={`Representative ${snippet.label} example, simplified for display`}>
+          {snippet.tokens.map(([type, text], i) => (
+            <span key={i} className={`tok-${type}`}>
+              {text}
+            </span>
+          ))}
+        </code>
       </pre>
-      <div className="editor-term">
-        <span className="accent">$</span> {command}
-        {output && <span className="tok-f">{"  " + output}</span>}
+      <div className="editor-status">
+        <span>{snippet.file}</span>
+        <span>representative · simplified</span>
       </div>
     </div>
   );
