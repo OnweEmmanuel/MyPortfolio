@@ -23,7 +23,14 @@ export default function Education() {
               rel="noopener noreferrer"
               aria-label={`${school.name}: ${school.qualification} (opens their website)`}
             >
-              <span className="edu-code">EDU_{padIndex(i)}</span>
+              <div className="edu-top">
+                <span className="edu-code">EDU_{padIndex(i)}</span>
+                {school.completed && (
+                  <span className="edu-done">
+                    <span aria-hidden="true">✓</span> completed
+                  </span>
+                )}
+              </div>
               <h3>{school.name}</h3>
               <p>{school.qualification}</p>
               <p className="edu-dates">
