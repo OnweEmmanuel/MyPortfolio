@@ -33,7 +33,7 @@ export default function SideQuests() {
         afk
       </span>
       <div className="wrap">
-        <BlockHead title="Side quests" cmd="cat ~/.hobbies" cmdClassName="yellow" />
+        <BlockHead title="Side quests" cmd="cat ~/.hobbies" />
         <Reveal className="now-playing">
           {nowPlaying.map((item) => (
             <span key={item}>{item}</span>
@@ -44,6 +44,9 @@ export default function SideQuests() {
             <Reveal key={quest.title} as="article" className="quest" delay={(i % 3) * 0.1}>
               <div className="quest-top">
                 <span className="quest-tag">{quest.tag}</span>
+                <span className="quest-icon" aria-hidden="true">
+                  {quest.icon}
+                </span>
               </div>
               <h3>{quest.title}</h3>
               <p>{quest.text}</p>

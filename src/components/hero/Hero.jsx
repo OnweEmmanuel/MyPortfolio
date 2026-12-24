@@ -33,25 +33,29 @@ export default function Hero() {
             </span>
             <span className="line" aria-hidden="true">
               <RisingText text="Onwe" from={8} className="accent" />
-              <RisingText text="." from={12} className="outline" />
             </span>
           </h1>
+          <p className="hero-role">
+            Full-Stack Software Engineer <span>· 5+ years</span>
+          </p>
           <p className="lede">
-            Full-stack engineer across .NET, Laravel and Angular. I build web apps and business sites that{" "}
-            <span className="highlight">actually ship</span>
+            At InfoDocs, I worked on company-record synchronisation, third-party integrations and the application
+            workflows around them. At EasyCrypto, my work spanned SQL, API endpoints, backend services and UI changes.
+            My broader experience covers TypeScript, Node.js, C#/.NET and PHP/Laravel, across backend architecture,
+            data flows and frontend development.
           </p>
           <div className="btns">
             <a className="btn btn-orange" href="#projects">
-              See my work ↓
+              View projects
             </a>
             <a className="btn btn-outline" href="#contact">
-              Say hello ↗
+              Get in touch
             </a>
           </div>
         </div>
 
-        <div className="stage" aria-hidden="true">
-          <div className="blob"></div>
+        <div className="stage">
+          <div className="blob" aria-hidden="true"></div>
           <CodeEditor />
           <div
             className="sticker"

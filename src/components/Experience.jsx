@@ -14,34 +14,58 @@ const PointList = ({ points }) => (
 );
 
 function Commit({ job }) {
-  const duration = formatDuration(job.start, job.end);
-  const sameYear = job.start === job.end;
+  const duration = job.tenures ? null : formatDuration(job.start, job.end);
+  const sameYear = !job.tenures && job.start === job.end;
   const tags = job.stack ?? job.focus;
 
   return (
-    <Reveal as="article" variant="left" className="commit">
+    <Reveal
+      as="article"
+      variant="left"
+      className={`commit${job.compact ? " is-compact" : ""}${job.dense ? " is-dense" : ""}`}
+    >
       <div className="commit-meta">
         <div className="hash">
           {job.hash}
           {job.head && <em>HEAD</em>}
         </div>
-        <p className="when">
-          <time dateTime={job.start}>{formatMonth(job.start)}</time>
-          {!sameYear && (
-            <>
-              {" → "}
-              <time dateTime={job.end}>{formatMonth(job.end)}</time>
-            </>
-          )}
-        </p>
-        {duration && <p className="duration">{duration}</p>}
+        {job.tenures ? (
+          <p className="when">2019 &amp; 2020–2021</p>
+        ) : (
+          <>
+            <p className="when">
+              <time dateTime={job.start}>{formatMonth(job.start)}</time>
+              {!sameYear && (
+                <>
+                  {" → "}
+                  <time dateTime={job.end}>{formatMonth(job.end)}</time>
+                </>
+              )}
+            </p>
+            {duration && <p className="duration">{duration}</p>}
+          </>
+        )}
       </div>
       <div className="commit-body">
         <h3>{job.company}</h3>
         <p className="role">{job.role}</p>
+        {job.tenures && (
+          <ul className="tenure-list">
+            {job.tenures.map((tenure) => (
+              <li key={tenure.role}>
+                <span>{tenure.role}</span>
+                <span className="tenure-dates">
+                  <time dateTime={tenure.start}>{formatMonth(tenure.start)}</time>
+                  {" → "}
+                  <time dateTime={tenure.end}>{formatMonth(tenure.end)}</time>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="commit-summary">{job.summary}</p>
         {job.groups ? (
-          <div className="commit-groups">
+          <div className={`commit-groups${job.groups.length === 2 ? " is-two" : ""}`}>
             {job.groups.map((group) => (
               <section key={group.title}>
                 <h4>// {group.title}</h4>
