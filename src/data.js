@@ -286,6 +286,7 @@ export const education = [
     qualification: "Bachelor of Commerce in Information Technology Management",
     field: "Information Technology",
     dates: "Jan 2023 – Dec 2026",
+    completed: true,
     skills: [
       "Java",
       "Databases",
@@ -302,6 +303,7 @@ export const education = [
     qualification: "MICT SETA NQF Level 5",
     field: "Information Systems",
     dates: "2018 – 2020",
+    completed: true,
     skills: ["C", "C++", "Java", "PHP", "Angular", "Bash", "Makefile", "Docker", "Object-Oriented Programming", "Full-Stack Development"],
   },
 ];
