@@ -12,7 +12,7 @@ const SOFT = { stiffness: 120, damping: 18 };
 export default function Hero() {
   const ref = useRef(null);
   const still = useReducedMotionConfig();
-  const stacked = useMediaQuery("(max-width: 960px)"); // the window sits under the text, so it must not climb over it
+  const stacked = useMediaQuery("(max-width: 960px)"); // one column: nothing slides sideways or climbs over the text
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const firstX = useTransform(scrollYProgress, [0, 1], ["0%", "-38%"]);
   const lastX = useTransform(scrollYProgress, [0, 1], ["0%", "95%"]);
@@ -39,7 +39,7 @@ export default function Hero() {
         <i></i>
         {location.availability}
       </span>
-      <HeroName first="Emmanuel" last="Onwe" firstX={still ? 0 : firstX} lastX={still ? 0 : lastX} />
+      <HeroName first="Emmanuel" last="Onwe" firstX={still || stacked ? 0 : firstX} lastX={still || stacked ? 0 : lastX} />
       <div className="hero-lower">
         <div className="hero-copy">
           <p className="hero-role">
