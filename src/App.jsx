@@ -12,7 +12,7 @@ import Footer from "./components/Footer.jsx";
 import { useMotionOff } from "./hooks/useMotionOff.js";
 
 export default function App() {
-  const [motionOff] = useMotionOff();
+  const motionOff = useMotionOff();
 
   // Scroll to in-page sections without writing the section id into the URL hash.
   useEffect(() => {

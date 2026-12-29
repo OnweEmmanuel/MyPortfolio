@@ -13,7 +13,7 @@ It's a single-page React site with a bold, playful developer theme: a light and 
 | **Hero** | Full-width name whose letters thicken near the cursor, plus a tilted, keyboard-accessible code workspace. |
 | **Projects** | Full-screen scenes for Kepa, EasyCrypto and InfoDocs (the last two with working demos on made-up data), then a large list of the rest with previews. |
 | **Stack** | Skills as a draggable, throwable physics chip pile under a `package.json` card. |
-| **Experience** | Career shown as a `git log`, with dense balanced cards for InfoDocs, EasyCrypto and the combined WeThinkCode tenures, then a short "How I can contribute" strip. |
+| **Experience** | Career shown as a `git log` whose cards fold into a stack as you scroll, with dense balanced cards for InfoDocs, EasyCrypto and the combined WeThinkCode tenures, then a short "How I can contribute" strip. |
 | **References** | Referee cards with portraits and contact numbers. |
 | **About** | Education, five languages, and hobbies as cards with drawn icons and joke stat bars. |
 | **Contact** | "LOUD" in container-wide type with a dotted portrait, contact links, and a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
@@ -94,6 +94,7 @@ MyPortfolio/
 │   ├── utils.js
 │   ├── hooks/
 │   │   ├── useActiveSection.js   # highlights the nav link for the section in view
+│   │   ├── useFoldingStack.js    # folds the Experience cards into a stack
 │   │   ├── useMediaQuery.js
 │   │   ├── useMotionOff.js       # one switch for all animation
 │   │   └── useTheme.js           # light and dark mode

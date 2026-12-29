@@ -43,7 +43,6 @@
   --nav-height: 68px;
   --wrap: min(1240px, 100vw - 48px);
   --display-weight: 600;
-  --display-scale: 1;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -308,7 +307,7 @@ header[id] {
 /* ---------- hero ---------- */
 
 .hero {
-  --name-size: calc(min(var(--wrap) * 0.179, 34svh) * min(1, var(--display-scale)));
+  --name-size: min(var(--wrap) * 0.179, 34svh);
   position: relative;
   min-height: min(100svh, 960px);
   padding: calc(var(--nav-height) + 14px) calc((100% - var(--wrap)) / 2) 56px;
@@ -373,7 +372,7 @@ header[id] {
 
 .hero-name .ch {
   grid-area: 1 / 1;
-  font-weight: min(900, calc(var(--display-weight) + 200));
+  font-weight: 800;
   transform: translateY(110%);
   animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
 }
@@ -629,7 +628,7 @@ header[id] {
 }
 
 .block-head h2 {
-  font-size: calc(clamp(42px, 5.6vw, 80px) * var(--display-scale));
+  font-size: clamp(42px, 5.6vw, 80px);
   line-height: 0.9;
   letter-spacing: -0.04em;
   font-weight: var(--display-weight);
@@ -916,6 +915,47 @@ header[id] {
   padding-top: 12px;
 }
 
+/* Folding stack: each card holds still while the next slides over it, tilting
+   back and folding down to its first line. useFoldingStack sets the variables.
+   Delete this block and the cards simply follow each other. */
+.fold-name {
+  display: none;
+}
+
+@media (min-width: 961px) {
+  html:not(.motion-off) .graph {
+    display: grid;
+  }
+
+  html:not(.motion-off) .commit-row {
+    position: sticky;
+    top: var(--top);
+    margin-block: var(--above) var(--below);
+    transform: translateY(var(--shift));
+  }
+
+  html:not(.motion-off) .fold {
+    clip-path: inset(-8px -8px var(--cut) -12px);
+    transform: perspective(1400px) scale(calc(1 - 0.022 * var(--depth)))
+      rotateX(calc(-22deg * var(--fold) * (1 - var(--fold))));
+    transform-origin: top;
+  }
+
+  /* Reaches under the card, which gets narrower as it folds. */
+  html:not(.motion-off) .wire {
+    width: 80px;
+  }
+
+  html:not(.motion-off) .fold-name {
+    display: block;
+    margin: -6px 0 -6px auto;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    opacity: calc(var(--fold) * 3 - 2);
+  }
+}
+
 /* solder pad where the wire meets the card */
 .commit::before {
   content: "";
@@ -966,7 +1006,7 @@ header[id] {
 }
 
 .commit h3 {
-  font-size: calc(clamp(28px, 9vw, 88px) * var(--display-scale));
+  font-size: clamp(28px, 9vw, 88px);
   font-weight: var(--display-weight);
   margin: 6px 0 10px;
   letter-spacing: -0.05em;
@@ -1113,7 +1153,7 @@ header[id] {
 
 .contribute > h3 {
   margin: 0 0 20px;
-  font-size: calc(clamp(30px, 3.6vw, 50px) * var(--display-scale));
+  font-size: clamp(30px, 3.6vw, 50px);
   font-weight: var(--display-weight);
   letter-spacing: -0.04em;
   line-height: 1;
@@ -1288,7 +1328,7 @@ header[id] {
 
 .about-title {
   margin: 0 0 20px;
-  font-size: calc(clamp(30px, 3.6vw, 50px) * var(--display-scale));
+  font-size: clamp(30px, 3.6vw, 50px);
   font-weight: var(--display-weight);
   letter-spacing: -0.04em;
   line-height: 1;
@@ -1383,7 +1423,7 @@ header[id] {
 
 .stack-title {
   margin: 0;
-  font-size: calc(clamp(64px, var(--wrap) * 0.17, 210px) * var(--display-scale));
+  font-size: clamp(64px, var(--wrap) * 0.17, 210px);
   font-weight: var(--display-weight);
   line-height: 0.82;
   letter-spacing: -0.045em;
@@ -1683,7 +1723,7 @@ section.projects[id] {
 
 .scene-title {
   margin: 0;
-  font-size: calc(var(--wrap) * 0.29 * var(--display-scale));
+  font-size: calc(var(--wrap) * 0.29);
   font-weight: var(--display-weight);
   line-height: 0.8;
   letter-spacing: -0.06em;
@@ -1733,7 +1773,7 @@ section.projects[id] {
 
 .scene-headline {
   margin: 0 0 28px;
-  font-size: calc(clamp(40px, var(--wrap) * 0.07, 87px) * var(--display-scale));
+  font-size: clamp(40px, var(--wrap) * 0.07, 87px);
   font-weight: var(--display-weight);
   line-height: 0.92;
   letter-spacing: -0.05em;
@@ -2055,7 +2095,7 @@ section.projects[id] {
   }
 
   .kepa-scene .scene-title {
-    font-size: calc(37vw * min(1, var(--display-scale)));
+    font-size: 37vw;
   }
 
   .kepa-scene .scene-copy {
@@ -2143,7 +2183,7 @@ section.projects[id] {
 
 .project-row h3 {
   margin: 0;
-  font-size: calc(clamp(38px, 6.1vw, 88px) * var(--display-scale));
+  font-size: clamp(38px, 6.1vw, 88px);
   font-weight: var(--display-weight);
   line-height: 0.95;
   letter-spacing: -0.05em;
@@ -2793,7 +2833,7 @@ section.projects[id] {
 
 .contact h2 {
   margin: 0;
-  font-size: calc(clamp(34px, var(--wrap) * 0.075, 92px) * min(1, var(--display-scale)));
+  font-size: clamp(34px, var(--wrap) * 0.075, 92px);
   font-weight: var(--display-weight);
   letter-spacing: -0.05em;
   line-height: 0.95;
@@ -2803,7 +2843,7 @@ section.projects[id] {
   display: block;
   width: max-content;
   margin: 0.02em 0 0 -0.08em;
-  font-size: calc(var(--wrap) * 0.4 * min(1, var(--display-scale)));
+  font-size: calc(var(--wrap) * 0.4);
   line-height: 0.8;
   letter-spacing: -0.06em;
   text-transform: uppercase;

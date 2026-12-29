@@ -1,6 +1,7 @@
 import { useRef } from "react";
-import { motion, useScroll } from "motion/react";
+import { motion, useReducedMotionConfig, useScroll } from "motion/react";
 import { experience, experienceSummary, services } from "../data.js";
+import { useFoldingStack } from "../hooks/useFoldingStack.js";
 import { formatDuration, formatMonth } from "../utils.js";
 import BlockHead from "./BlockHead.jsx";
 import Reveal from "./Reveal.jsx";
@@ -45,6 +46,9 @@ function Commit({ job }) {
             {duration && <p className="duration">{duration}</p>}
           </>
         )}
+        <span className="fold-name" aria-hidden="true">
+          {job.company}
+        </span>
       </div>
       <div className="commit-body">
         <h3>{job.company}</h3>
@@ -90,10 +94,12 @@ function Commit({ job }) {
 }
 
 // Career as a `git log`: the rail fills in as you scroll, and each commit
-// node is wired to its card with current running along the wire.
+// node is wired to its card with current running along the wire. On wide screens
+// each card slides over the last, which folds down to one line.
 export default function Experience() {
   const graphRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: graphRef, offset: ["start 60%", "end 60%"] });
+  useFoldingStack(graphRef, ".commit-row", useReducedMotionConfig());
 
   return (
     <section className="block experience" id="work">
@@ -118,7 +124,9 @@ export default function Experience() {
             <div key={job.hash} className={`commit-row${job.head ? " is-head" : ""}`}>
               <span className="node" aria-hidden="true"></span>
               <span className="wire" aria-hidden="true"></span>
-              <Commit job={job} />
+              <div className="fold">
+                <Commit job={job} />
+              </div>
             </div>
           ))}
         </div>
