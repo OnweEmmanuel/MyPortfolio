@@ -375,7 +375,7 @@ export const projects = [
     badge: "Platform · 2024–26",
     url: "infodocs.co.za",
     shot: "api",
-    description: "API endpoints, features, and UI for a company-secretarial SaaS. Data integrity first.",
+    description: "Full-stack work on a company-secretarial platform: an Angular and TypeScript frontend, a Laravel backend, and records kept in sync across several data providers.",
     link: { label: "visit infodocs", href: "https://infodocs.co.za/" },
   },
   {
@@ -393,7 +393,7 @@ export const projects = [
     badge: "Platform · 2021–23",
     url: "crypto.easyequities.co.za",
     shot: "crypto",
-    description: "Full-stack work on EasyEquities' crypto platform: features, testing, and improvements as part of the dev team.",
+    description: "Full-stack work on EasyEquities' crypto platform. I designed its login announcement: shown once, then back only when there's something new. It's still live, unchanged, years later.",
     link: { label: "visit easycrypto", href: "https://crypto.easyequities.co.za/" },
   },
   {
@@ -520,4 +520,22 @@ export const services = [
       "Framework upgrades, documentation and peer review",
     ],
   },
+];
+
+// Made-up content for the two working demos in the project scenes.
+export const demoAnnouncements = [
+  { title: "Scheduled maintenance", text: "Trading pauses this Sunday from 02:00 to 04:00. Your balances aren't affected." },
+  { title: "New: price alerts", text: "Pick a price and we'll let you know when it's reached." },
+  { title: "Your statement is ready", text: "This year's statement can now be downloaded from your profile." },
+];
+
+export const demoCompanies = [
+  { name: "Example Bakery (Pty) Ltd", number: "0000/000001/07", status: "In business", source: "provider feed" },
+  { name: "Example Freight (Pty) Ltd", number: "0000/000002/07", status: "In business", source: "internal user" },
+  { name: "Example Studios Ltd", number: "0000/000003/06", status: "Deregistered", source: "provider feed" },
+  { name: "Sample Solar (Pty) Ltd", number: "0000/000004/07", status: "In business", source: "provider feed" },
+  { name: "Sample Foods Ltd", number: "0000/000005/06", status: "Annual return due", source: "internal user" },
+  { name: "Sample Books (Pty) Ltd", number: "0000/000006/07", status: "In business", source: "provider feed" },
+  { name: "Demo Motors (Pty) Ltd", number: "0000/000007/07", status: "Annual return due", source: "provider feed" },
+  { name: "Demo Health NPC", number: "0000/000008/08", status: "In business", source: "internal user" },
 ];
