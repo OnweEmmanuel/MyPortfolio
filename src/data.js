@@ -354,7 +354,7 @@ export const projects = [
     title: "This portfolio",
     badge: "Live · React + Motion",
     shot: "portfolio",
-    description: "Rebuilt from vanilla HTML to React, with a typing editor, scroll-driven art, and a working terminal.",
+    description: "Rebuilt from vanilla HTML to React, with a headline that reacts to the cursor, job cards that fold into a stack, and a working terminal.",
     link: { label: "view source", href: "https://github.com/OnweEmmanuel/MyPortfolio" },
   },
   {
