@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 const root = document.documentElement;
 
@@ -12,9 +13,23 @@ export function useTheme() {
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--cream").trim();
   }, [theme]);
 
-  const toggleTheme = () => {
+  // The new theme opens as a circle from the pressed button, behind an orange
+  // wave (see "theme change" in styles.css). With motion off, or in browsers
+  // without view transitions, it simply switches.
+  const toggleTheme = (event) => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
+    if (!document.startViewTransition || root.classList.contains("motion-off")) {
+      setTheme(next);
+    } else {
+      const box = event.currentTarget.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty("--wave-x", `${x}px`);
+      root.style.setProperty("--wave-y", `${y}px`);
+      root.style.setProperty("--wave-reach", `${reach}px`);
+      document.startViewTransition(() => flushSync(() => setTheme(next)));
+    }
     try {
       localStorage.setItem("theme", next);
     } catch {

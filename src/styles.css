@@ -272,6 +272,39 @@ header[id] {
   }
 }
 
+/* ---------- theme change ---------- */
+
+/* Three layers: the old page with a growing hole in it, orange behind it, and
+   the new page in a slightly smaller circle on top. The gap is the wave. */
+@property --wave {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-wave {
+  from { --wave: 0px; }
+  to { --wave: calc(var(--wave-reach) / 0.8); }
+}
+
+::view-transition {
+  background: var(--orange);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-wave 1s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+::view-transition-old(root) {
+  mask: radial-gradient(circle at var(--wave-x) var(--wave-y), transparent var(--wave), #000 calc(var(--wave) + 1px));
+}
+
+::view-transition-new(root) {
+  clip-path: circle(calc(var(--wave) * 0.8) at var(--wave-x) var(--wave-y));
+}
+
 /* ---------- hero ---------- */
 
 .hero {
@@ -578,106 +611,6 @@ header[id] {
   }
 }
 
-/* ---------- technology ticker ---------- */
-
-.technology-ticker {
-  position: relative;
-  z-index: 4;
-  margin: 12px 0 10px;
-  padding: 18px 0;
-  overflow: hidden;
-}
-
-.technology-tape {
-  width: calc(100% + 24px);
-  margin-left: -12px;
-  background: var(--cream);
-  border-top: 2.5px solid var(--green-dk);
-  border-bottom: 2.5px solid var(--green-dk);
-  box-shadow: 0 9px 0 rgba(1, 42, 32, 0.14);
-  overflow: hidden;
-  transform: rotate(-1.15deg);
-}
-
-.technology-viewport {
-  overflow: hidden;
-  padding: 18px 0 17px;
-}
-
-.technology-track {
-  display: flex;
-  width: max-content;
-  animation: ticker-scroll 52s linear infinite;
-  will-change: transform;
-}
-
-.technology-viewport:hover .technology-track,
-.technology-viewport:focus-within .technology-track {
-  animation-play-state: paused;
-}
-
-@keyframes ticker-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.technology-sequence {
-  display: flex;
-  align-items: center;
-  flex: none;
-}
-
-.technology-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding-right: 40px;
-  white-space: nowrap;
-}
-
-.technology-group-label {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 10px 5px;
-  border-radius: 4px;
-  background: var(--green-xdk);
-  color: #fff;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1;
-}
-
-.technology-items {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.technology-item {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--display);
-  font-size: clamp(27px, 3.2vw, 46px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  color: var(--green-dk);
-}
-
-.technology-item + .technology-item::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-right: 14px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
 /* ---------- shared section bits ---------- */
 
 .block {
@@ -774,14 +707,17 @@ header[id] {
 /* ---------- experience ---------- */
 
 .experience {
-  background: var(--cream-2);
+  background: var(--cream);
   color: var(--green-dk);
 }
 
 .experience .ghost-text {
   -webkit-text-stroke: 2px rgb(var(--ink) / 0.2);
-  right: -40px;
-  top: 40px;
+  position: static;
+  display: block;
+  width: var(--wrap);
+  margin: 0 auto 0.24em;
+  font-size: clamp(84px, var(--wrap) * 0.17, 210px);
 }
 
 /* Rail, nodes and wires all position from these, so they always line up. */
@@ -898,10 +834,6 @@ header[id] {
 .commit.is-dense .when,
 .commit.is-dense .duration {
   margin: 0;
-}
-
-.commit.is-dense h3 {
-  margin-bottom: 2px;
 }
 
 .commit.is-dense .role {
@@ -1021,7 +953,7 @@ header[id] {
 
 .duration {
   margin-top: 4px;
-  opacity: 0.55;
+  opacity: 0.75;
 }
 
 .duration::before {
@@ -1029,10 +961,11 @@ header[id] {
 }
 
 .commit h3 {
-  font-size: clamp(28px, 3vw, 40px);
-  margin: 0 0 4px;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-size: calc(clamp(28px, 9vw, 88px) * var(--display-scale));
+  font-weight: var(--display-weight);
+  margin: 6px 0 10px;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
 }
 
 .commit .role {
@@ -1167,6 +1100,49 @@ header[id] {
 .commit-tags li:hover {
   border-color: var(--orange);
   color: var(--orange-text);
+}
+
+.contribute {
+  margin-top: 64px;
+}
+
+.contribute > h3 {
+  margin: 0 0 20px;
+  font-size: calc(clamp(30px, 3.6vw, 50px) * var(--display-scale));
+  font-weight: var(--display-weight);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.contribute-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.contribute-grid > div {
+  padding-top: 18px;
+  border-top: 2.5px solid var(--green-dk);
+}
+
+.contribute h4 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.contribute p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+@media (max-width: 860px) {
+  .contribute-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* career summary, like the footer of `git log --stat` */
@@ -1411,21 +1387,23 @@ header[id] {
 
 .stack-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 40px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
 }
 
-/* The pile: a framed box with a legend bar on top and the tank below.
-   Beside the card it stretches to the card's height; stacked, the script
-   sizes the tank to the pile. The dots are a faint grid to read motion by. */
+.stack-title {
+  margin: 0;
+  font-size: calc(clamp(64px, var(--wrap) * 0.17, 210px) * var(--display-scale));
+  font-weight: var(--display-weight);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+
+/* A legend bar on top and the tank below. On a phone the script sizes the
+   tank to the pile. The dots are a faint grid to read motion by. */
 .pile {
-  display: flex;
-  flex-direction: column;
-  border: 2px solid var(--green-dk);
+  border: 2px solid #fff;
   border-radius: 22px;
-  background: var(--cream);
-  box-shadow: 5px 5px 0 rgb(var(--ink) / 0.14);
   overflow: hidden;
 }
 
@@ -1433,26 +1411,44 @@ header[id] {
   position: relative;
   height: 340px;
   overflow: hidden;
-  background: radial-gradient(rgb(var(--ink) / 0.14) 1.2px, transparent 1.2px) 0 0 / 20px 20px;
+  background: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.2px) 0 0 / 20px 20px;
 }
 
+/* The card hangs over the tank's top edge. The bar keeps clear of it, and
+   FILL in Stack.jsx keeps the pile below it. */
 @media (min-width: 961px) {
   .stack-grid {
-    align-items: stretch;
+    --card: 410px;
+    grid-template-columns: minmax(0, 1fr) var(--card);
+    gap: 0 32px;
+  }
+
+  .stack-title {
+    align-self: end;
+    padding-bottom: 36px;
+  }
+
+  .pkg-card {
+    grid-area: 1 / 2;
+    align-self: end;
+    z-index: 2;
+    margin: 0 24px -72px 0;
   }
 
   .pile-col {
-    display: flex;
+    grid-column: 1 / -1;
   }
 
-  .pile {
-    flex: 1;
+  .pile .pile-bar {
+    padding-right: calc(var(--card) + 16px);
   }
 
   .pile-tank {
-    flex: 1;
-    height: auto;
-    min-height: 0;
+    height: 560px;
+  }
+
+  .pile .pile-tank.still {
+    padding-top: 40px;
   }
 }
 
@@ -1463,7 +1459,7 @@ header[id] {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.04em;
-  color: rgb(var(--ink) / 0.5);
+  color: rgba(255, 255, 255, 0.7);
   pointer-events: none;
 }
 
@@ -1500,8 +1496,8 @@ header[id] {
 
 /* One colour per group, used by the chips and the legend dots. */
 .g-languages { --chip-bg: var(--orange-pill); --chip-fg: var(--cream); --chip-line: var(--orange-dk); }
-.g-frameworks { --chip-bg: var(--green-dk); --chip-fg: var(--cream); --chip-line: var(--green-xdk); }
-.g-data { --chip-bg: var(--green); --chip-fg: var(--cream); --chip-line: var(--green-dk); }
+.g-frameworks { --chip-bg: var(--green-dk); --chip-fg: var(--cream); --chip-line: var(--cream); }
+.g-data { --chip-bg: var(--green); --chip-fg: var(--cream); --chip-line: var(--cream); }
 .g-infra { --chip-bg: var(--cream); --chip-fg: var(--green-dk); --chip-line: var(--green-dk); }
 .g-tooling { --chip-bg: var(--code-string); --chip-fg: var(--green-dk); --chip-line: var(--green-dk); }
 
@@ -1518,10 +1514,7 @@ header[id] {
   justify-content: space-between;
   gap: 10px 16px;
   padding: 12px 16px;
-  border-bottom: 2px solid var(--green-dk);
-  position: relative;
-  z-index: 1;
-  background: var(--cream);
+  border-bottom: 2px solid #fff;
 }
 
 .pile-legend {
@@ -1534,7 +1527,6 @@ header[id] {
   font-family: var(--mono);
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--green-dk);
 }
 
 .pile-legend li {
@@ -1554,16 +1546,16 @@ header[id] {
 
 .pile-legend b {
   font-weight: 500;
-  color: var(--orange-text);
+  color: var(--orange);
 }
 
 .pile-again {
   font-family: var(--mono);
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--green-dk);
+  color: #fff;
   background: transparent;
-  border: 2px solid var(--green-dk);
+  border: 2px solid #fff;
   border-radius: 999px;
   padding: 7px 14px;
   cursor: pointer;
@@ -1572,12 +1564,7 @@ header[id] {
 
 .pile-again:hover {
   border-color: var(--orange);
-  color: var(--orange-text);
-}
-
-.pile-again:focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 3px;
+  color: var(--orange);
 }
 
 /* Reduced motion: no physics, every chip simply wrapped in the box. */
@@ -1609,6 +1596,7 @@ header[id] {
 }
 
 .pkg-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 2.5px solid var(--green-dk);
@@ -1649,12 +1637,6 @@ header[id] {
 .pkg .s { color: var(--green); }
 .pkg .p { color: var(--text-faint); }
 .pkg .o { color: var(--green-dk); font-weight: 600; }
-
-@media (max-width: 960px) {
-  .stack-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 @media (max-width: 560px) {
   .pile-chip {
@@ -2512,106 +2494,6 @@ section.projects[id] {
   place-self: center;
 }
 
-/* ---------- services ---------- */
-
-.services-list {
-  border-top: 2.5px solid var(--green-dk);
-}
-
-/* Information, not links: no arrow, no fill, just a marker that grows on hover. */
-.service-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 24px 44px;
-  padding: 30px 0 30px 24px;
-  border-bottom: 2.5px solid var(--green-dk);
-}
-
-.service-row::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 30px;
-  width: 5px;
-  height: 38px;
-  border-radius: 3px;
-  background: var(--orange);
-}
-
-.service-row .n {
-  display: block;
-  font-family: var(--mono);
-  font-weight: 500;
-  font-size: 13px;
-  color: var(--orange-text);
-  margin-bottom: 8px;
-}
-
-.service-row h3 {
-  font-size: clamp(26px, 2.8vw, 38px);
-  letter-spacing: -0.03em;
-  margin: 0 0 12px;
-  line-height: 1.05;
-}
-
-.service-pitch {
-  margin: 0;
-  font-size: 16.5px;
-  line-height: 1.5;
-  max-width: 46ch;
-}
-
-.service-detail h4 {
-  margin: 2px 0 10px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--green);
-}
-
-.service-includes {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 7px;
-}
-
-.service-includes li {
-  position: relative;
-  padding-left: 24px;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.service-includes li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-family: var(--mono);
-  font-weight: 500;
-  color: var(--orange);
-}
-
-@media (max-width: 860px) {
-  .service-row {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 26px 0 26px 20px;
-  }
-
-  .service-row::before {
-    top: 26px;
-    height: 32px;
-  }
-
-  .service-pitch {
-    font-size: 16px;
-  }
-}
-
 /* ---------- side quests ---------- */
 
 .side-quests {
@@ -2945,11 +2827,6 @@ section.projects[id] {
   color: var(--green-dk);
 }
 
-.references .ghost-text {
-  right: -30px;
-  top: 40px;
-}
-
 .ref-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3086,14 +2963,6 @@ section.projects[id] {
 .contact .ghost-text {
   left: -30px;
   bottom: -30px;
-}
-
-.services {
-  background: var(--cream);
-}
-
-.stack {
-  background: var(--cream-2);
 }
 
 .education {
@@ -3388,48 +3257,4 @@ html.motion-off {
 
 .motion-off .hero-name .ch {
   transform: none;
-}
-
-.motion-off .technology-ticker {
-  margin: 20px 0 16px;
-  padding: 0;
-}
-
-.motion-off .technology-tape {
-  width: auto;
-  margin: 0;
-  transform: none;
-  box-shadow: none;
-}
-
-.motion-off .technology-track {
-  display: block;
-  width: auto;
-  animation: none;
-}
-
-.motion-off .technology-sequence {
-  flex-wrap: wrap;
-  row-gap: 14px;
-}
-
-.motion-off .technology-sequence + .technology-sequence {
-  display: none;
-}
-
-.motion-off .technology-viewport {
-  overflow: visible;
-  padding: 18px max(24px, calc((100% - 1240px) / 2));
-}
-
-.motion-off .technology-group {
-  flex-wrap: wrap;
-  row-gap: 8px;
-  white-space: normal;
-  padding-right: 32px;
-}
-
-.motion-off .technology-items {
-  flex-wrap: wrap;
-  row-gap: 4px;
 }

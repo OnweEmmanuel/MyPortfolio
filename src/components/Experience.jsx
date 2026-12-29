@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll } from "motion/react";
-import { experience, experienceSummary } from "../data.js";
+import { experience, experienceSummary, services } from "../data.js";
 import { formatDuration, formatMonth } from "../utils.js";
 import BlockHead from "./BlockHead.jsx";
 import Reveal from "./Reveal.jsx";
@@ -122,6 +122,17 @@ export default function Experience() {
             </div>
           ))}
         </div>
+        <Reveal className="contribute">
+          <h3>How I can contribute</h3>
+          <div className="contribute-grid">
+            {services.map((service) => (
+              <div key={service.title}>
+                <h4>{service.title}</h4>
+                <p>{service.pitch}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
