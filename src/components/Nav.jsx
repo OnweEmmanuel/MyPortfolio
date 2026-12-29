@@ -63,9 +63,6 @@ export default function Nav() {
               )}
             </svg>
           </button>
-          <a className="hire" href="#contact">
-            $ hire --me
-          </a>
           <button
             className="menu-toggle"
             aria-label="Toggle navigation"

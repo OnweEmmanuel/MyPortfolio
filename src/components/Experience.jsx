@@ -99,7 +99,8 @@ function Commit({ job }) {
 export default function Experience() {
   const graphRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: graphRef, offset: ["start 60%", "end 60%"] });
-  useFoldingStack(graphRef, ".commit-row", useReducedMotionConfig());
+  const still = useReducedMotionConfig();
+  useFoldingStack(graphRef, ".commit-row", still);
 
   return (
     <section className="block experience" id="work">
@@ -133,8 +134,14 @@ export default function Experience() {
         <Reveal className="contribute">
           <h3>How I can contribute</h3>
           <div className="contribute-grid">
-            {services.map((service) => (
+            {services.map((service, i) => (
               <div key={service.title}>
+                <motion.i
+                  initial={still ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, delay: 0.2 + i * 0.18, ease: [0.22, 1, 0.36, 1] }}
+                />
                 <h4>{service.title}</h4>
                 <p>{service.pitch}</p>
               </div>

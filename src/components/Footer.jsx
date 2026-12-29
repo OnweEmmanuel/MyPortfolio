@@ -1,30 +1,52 @@
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, location } from "../data.js";
+import { useEffect, useState } from "react";
+import { location, navItems } from "../data.js";
+import FlapName from "./FlapName.jsx";
+
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" });
+const timeNow = () => clock.format(new Date());
+
+// The local time on departure-board tiles; they flip whenever the minute changes.
+function LocalTime() {
+  const [time, setTime] = useState(timeNow);
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(timeNow()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return <FlapName name={time} tiles={5} replay={time} />;
+}
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="footer-row">
+        <div className="footer-main">
+          <div className="footer-time">
+            <p>My time in {location.country}</p>
+            <LocalTime />
+            <p>{location.timezone}</p>
+          </div>
+          <nav className="footer-nav" aria-label="Footer">
+            {navItems.map((item) => (
+              <a key={item.id} href={`#${item.id}`}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <a className="footer-top" href="#top">
+            <span aria-hidden="true">
+              <i>↑</i>
+              <i>↑</i>
+            </span>
+            back to top
+          </a>
+        </div>
+        <div className="footer-meta">
           <span className="footer-logo">
             ~/emmanuel<span className="accent">.</span>onwe
           </span>
-          <nav className="footer-links" aria-label="Footer">
-            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-            <a href={`mailto:${EMAIL}`}>Email</a>
-          </nav>
-        </div>
-        <div className="footer-row footer-meta">
-          <span>© {new Date().getFullYear()} emmanuel.onwe, built with React</span>
-          <span className="footer-tags">
-            <span>{location.country}</span>
-            <span>{location.timezone}</span>
-            <span>open to remote</span>
-          </span>
+          <span>© {new Date().getFullYear()}, built with React</span>
         </div>
       </div>
     </footer>

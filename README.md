@@ -10,13 +10,14 @@ It's a single-page React site with a bold, playful developer theme: a light and 
 
 | Section | What it does |
 | --- | --- |
-| **Hero** | Full-width name whose letters thicken near the cursor, plus a tilted, keyboard-accessible code workspace. |
+| **Hero** | Container-wide name whose letters thicken near the cursor and part as you scroll, plus a keyboard-accessible code workspace that types its examples and leans towards the cursor. |
 | **Projects** | Full-screen scenes for Kepa, EasyCrypto and InfoDocs (the last two with working demos on made-up data), then a large list of the rest with previews. |
 | **Stack** | Skills as a draggable, throwable physics chip pile under a `package.json` card. |
 | **Experience** | Career shown as a `git log` whose cards fold into a stack as you scroll, with dense balanced cards for InfoDocs, EasyCrypto and the combined WeThinkCode tenures, then a short "How I can contribute" strip. |
-| **References** | Referee cards with portraits and contact numbers. |
-| **About** | Education, five languages, and hobbies as cards with drawn icons and joke stat bars. |
-| **Contact** | "LOUD" in container-wide type with a dotted portrait, contact links, and a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
+| **References** | Referee cards with portraits and contact numbers, dealt out like a hand of cards. |
+| **About** | Education, five languages on departure-board tiles, and hobbies as cards with self-drawing icons and joke stat bars. |
+| **Contact** | Contact links beside a dotted portrait that rises from behind a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
+| **Footer** | My local time on flipping departure-board tiles, section links, and a way back to the top. |
 
 The switch in the navigation changes between light and dark. The site follows the device until someone uses it, then remembers their choice.
 
@@ -34,7 +35,7 @@ People who have "reduce motion" turned on in their device settings get a still v
 | Styles | Plain CSS with custom properties, in one file |
 | Fonts | [Geist](https://fonts.google.com/specimen/Geist) and [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) from Google Fonts |
 
-**Palette:** Mandarin Orange `#FD550A`, Forest Green `#015D47` and Crest Yellow `#E0F354` on a warm off-white `#FBF8F1`, balanced roughly 60% off-white, 30% green and 10% orange across the page.
+**Palette:** Mandarin Orange `#FD550A` and deep green `#012A20` on white, or on near-black `#0C1613` in the dark theme.
 
 ---
 
@@ -100,8 +101,9 @@ MyPortfolio/
 │   │   └── useTheme.js           # light and dark mode
 │   └── components/
 │       ├── hero/              # Hero, CodeEditor (manual examples), Circuits (background art)
-│       ├── Nav.jsx, Cursor.jsx
-│       ├── Experience.jsx, Stack.jsx, About.jsx, QuestIcon.jsx
+│       ├── Nav.jsx
+│       ├── Experience.jsx, Stack.jsx, foldStack.js
+│       ├── About.jsx, FlapName.jsx, QuestIcon.jsx
 │       ├── Projects.jsx, References.jsx
 │       ├── Contact.jsx, Terminal.jsx, MailLink.jsx, Footer.jsx
 │       └── Reveal.jsx, BlockHead.jsx   # shared: scroll-in animation, section heading

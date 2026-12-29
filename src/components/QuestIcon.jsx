@@ -1,4 +1,7 @@
+import { motion, useReducedMotionConfig } from "motion/react";
+
 // Thick-outline icons for the side quests, in the same style as the theme switch.
+// Each draws itself when it scrolls into view.
 const ICONS = {
   target: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 1v6M12 17v6M1 12h6M17 12h6",
   castle: "M4 21V5h4v4h2V5h4v4h2V5h4v16ZM10 21v-4a2 2 0 0 1 4 0v4",
@@ -9,9 +12,16 @@ const ICONS = {
 };
 
 export default function QuestIcon({ name }) {
+  const still = useReducedMotionConfig();
   return (
     <svg className="quest-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={ICONS[name]} />
+      <motion.path
+        d={ICONS[name]}
+        initial={still ? false : { pathLength: 0, opacity: 0 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.3, delay: 0.25, ease: [0.6, 0, 0.2, 1], opacity: { duration: 0.01, delay: 0.25 } }}
+      />
     </svg>
   );
 }
