@@ -690,6 +690,11 @@ header[id] {
   outline-offset: 4px;
 }
 
+/* These follow the theme, so on orange they need the theme's own outline. */
+.tone-orange :is(.demo-window, .shell) :focus-visible {
+  outline-color: var(--green-dk);
+}
+
 .tone-green .btn-outline,
 .tone-green .btn-outline:hover {
   border-color: #fff;
@@ -1275,12 +1280,22 @@ header[id] {
   }
 }
 
-/* ---------- education ---------- */
+/* ---------- about ---------- */
 
-.education .ghost-text {
-  -webkit-text-stroke: 2px rgb(var(--ink) / 0.2);
-  left: -30px;
-  bottom: 20px;
+.about {
+  background: var(--cream);
+}
+
+.about-title {
+  margin: 0 0 20px;
+  font-size: calc(clamp(30px, 3.6vw, 50px) * var(--display-scale));
+  font-weight: var(--display-weight);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.about-title:not(:first-of-type) {
+  margin-top: 64px;
 }
 
 .edu-grid {
@@ -1317,17 +1332,6 @@ header[id] {
   gap: 10px;
 }
 
-.edu-card .edu-code {
-  padding: 3px 8px;
-  border: 1.5px solid var(--orange);
-  border-radius: 999px;
-  color: var(--orange-text);
-  background: transparent;
-  font-family: var(--mono);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
 .edu-card .edu-done {
   display: inline-flex;
   align-items: center;
@@ -1343,14 +1347,15 @@ header[id] {
   white-space: nowrap;
 }
 
-.edu-card h3 {
-  font-size: clamp(28px, 3vw, 38px);
+.edu-card h4 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
   letter-spacing: -0.03em;
-  margin: 14px 0 8px;
+  line-height: 1.1;
 }
 
 .edu-card p {
-  margin: 0 0 6px;
+  margin: 12px 0 0;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -1359,22 +1364,7 @@ header[id] {
   font-family: var(--mono);
   font-size: 12.5px;
   color: var(--green);
-  margin: 10px 0 14px;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1.5px solid var(--green-dk);
+  margin: 8px 0 0;
 }
 
 @media (max-width: 860px) {
@@ -2494,36 +2484,6 @@ section.projects[id] {
   place-self: center;
 }
 
-/* ---------- side quests ---------- */
-
-.side-quests {
-  background: var(--cream);
-  color: var(--green-dk);
-}
-
-.side-quests .ghost-text {
-  -webkit-text-stroke: 2px rgb(var(--ink) / 0.2);
-  right: -20px;
-  top: 30px;
-}
-
-.now-playing {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: -14px 0 28px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-}
-
-.now-playing span {
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1.5px solid var(--orange);
-  background: transparent;
-  color: var(--orange-text);
-}
-
 .quest-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2546,43 +2506,19 @@ section.projects[id] {
   border-color: var(--orange);
 }
 
-.quest-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
 .quest-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 2px solid var(--green-dk);
-  border-radius: 50%;
-  background: var(--cream-2);
-  font-size: 20px;
-  line-height: 1;
-  transform: rotate(-6deg);
-  transition: transform 180ms var(--ease);
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
 }
 
-.quest:hover .quest-icon {
-  transform: rotate(6deg) scale(1.08);
-}
-
-.quest-tag {
-  padding: 3px 8px;
-  border: 1.5px solid var(--orange);
-  border-radius: 999px;
-  color: var(--orange-text);
-  background: transparent;
-  font-family: var(--mono);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.quest h3 {
+.quest h4 {
   font-size: 22px;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -2594,24 +2530,6 @@ section.projects[id] {
   font-size: 14.5px;
   line-height: 1.48;
   flex: 1;
-}
-
-.quest-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-}
-
-.quest-facts li {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 500;
-  padding: 3px 7px;
-  border-radius: 999px;
-  border: 1.5px solid currentColor;
 }
 
 .quest-stat-label {
@@ -2648,60 +2566,33 @@ section.projects[id] {
   }
 }
 
-/* ---------- languages ---------- */
-
-.languages {
-  background: var(--cream-2);
+.lang-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2.5px solid var(--green-dk);
 }
 
-.languages .ghost-text {
-  right: -30px;
-  bottom: -30px;
-}
-
-.lang-grid {
+.lang-list li {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.lang-card {
-  grid-column: span 2;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px 24px;
-  border-radius: 16px;
-  border: 2.5px solid var(--green-dk);
-  background: var(--cream);
-  color: var(--green-dk);
-  box-shadow: 5px 5px 0 rgb(var(--ink) / 0.14);
-  transition: border-color 160ms var(--ease);
-}
-
-.lang-card:nth-child(n + 4) {
-  grid-column: span 3;
-}
-
-.lang-card:hover {
-  border-color: var(--orange);
-}
-
-.lang-head {
-  display: flex;
+  grid-template-columns: 170px 190px minmax(0, 1fr) auto;
+  gap: 8px 24px;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 2.5px solid var(--green-dk);
 }
 
-.lang-tag,
-.lang-level {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
+.lang-list h4 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
-.lang-tag {
+.lang-list p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--text-soft);
 }
 
@@ -2710,25 +2601,13 @@ section.projects[id] {
   border: 1.5px solid var(--orange);
   border-radius: 999px;
   color: var(--orange-text);
+  font-family: var(--mono);
+  font-size: 11px;
   white-space: nowrap;
 }
 
-.lang-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin-top: 4px;
-}
-
-.lang-card h3 {
-  margin: 0;
-  font-size: 30px;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
 .lang-hello {
+  justify-self: start;
   padding: 4px 10px;
   border: 2px solid var(--green-dk);
   border-radius: 10px;
@@ -2742,81 +2621,31 @@ section.projects[id] {
   transform: rotate(-4deg);
 }
 
-.lang-card:nth-child(even) .lang-hello {
+.lang-list li:nth-child(even) .lang-hello {
   transform: rotate(3deg);
 }
 
-.lang-note {
-  margin: 0;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--text-soft);
-}
-
-.lang-tokens {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: auto 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lang-tokens li {
-  max-width: 100%;
-  padding: 4px 9px;
-  border: 1.5px solid rgb(var(--ink) / 0.25);
-  border-radius: 7px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.lang-numbers {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lang-numbers li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 6px;
-  border: 1px solid rgb(var(--ink) / 0.25);
-  border-radius: 7px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  line-height: 1.2;
-}
-
-.lang-numbers span {
-  color: var(--orange-text);
-  font-weight: 700;
-}
-
-@media (max-width: 960px) {
-  .lang-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 860px) {
+  .lang-list li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
-  .lang-card,
-  .lang-card:nth-child(n + 4) {
-    grid-column: auto;
+  .lang-list p {
+    grid-area: 2 / 1 / auto / -1;
   }
 }
 
-@media (max-width: 620px) {
-  .lang-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 460px) {
+  .lang-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .lang-numbers {
-    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  .lang-hello {
+    grid-row: 2;
+  }
+
+  .lang-list p {
+    grid-row: 3;
   }
 }
 
@@ -2955,59 +2784,57 @@ section.projects[id] {
 
 /* ---------- contact ---------- */
 
-.contact {
-  background: var(--cream);
-  color: var(--green-dk);
-}
-
-.contact .ghost-text {
-  left: -30px;
-  bottom: -30px;
-}
-
-.education {
-  background: var(--cream);
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
-  gap: 22px;
-  align-items: stretch;
-}
-
-.contact-card {
-  padding: 30px 32px;
-  border-radius: 16px;
-  border: 2.5px solid var(--green-dk);
-  background: var(--cream);
-  box-shadow: 5px 5px 0 rgb(var(--ink) / 0.14);
+/* Everything here is sized from the container, so the portrait stays on the
+   same letters at every width. */
+.loud-stage {
+  position: relative;
+  padding-top: calc(var(--wrap) * 0.07); /* room for the head above the letters */
 }
 
 .contact h2 {
-  margin: 0 0 14px;
-  font-size: clamp(40px, 5.2vw, 68px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  margin: 0;
+  font-size: calc(clamp(34px, var(--wrap) * 0.075, 92px) * min(1, var(--display-scale)));
+  font-weight: var(--display-weight);
+  letter-spacing: -0.05em;
   line-height: 0.95;
 }
 
-.contact h2 em {
-  font-style: normal;
-  color: var(--orange);
+.loud {
+  display: block;
+  width: max-content;
+  margin: 0.02em 0 0 -0.08em;
+  font-size: calc(var(--wrap) * 0.4 * min(1, var(--display-scale)));
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: #fff;
 }
 
-.contact-intro p {
-  margin: 0 0 22px;
-  max-width: 46ch;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--text-soft);
+.loud-stage img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--wrap) * 0.33);
+  height: auto;
+  pointer-events: none;
+}
+
+/* Two lines on phones, clear of the portrait; LOUD is allowed past the limit. */
+@media (max-width: 560px) {
+  .contact h2 {
+    max-width: 66%;
+  }
+}
+
+.contact-note {
+  margin: 28px 0 18px;
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .contact-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -3027,35 +2854,10 @@ section.projects[id] {
   transition: border-color 160ms var(--ease), color 160ms var(--ease);
 }
 
-.contact-link:hover {
-  border-color: var(--orange);
-  color: var(--orange-text);
-}
-
-.contact-link:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: 4px;
-}
-
-.contact-portrait {
-  position: relative;
-  margin: 0;
-  justify-self: end;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  border: 2.5px solid var(--green-dk);
-  background: var(--orange);
-  overflow: hidden;
-  box-shadow: 5px 5px 0 rgb(var(--ink) / 0.14);
-}
-
-.contact-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+.contact-link:hover,
+.cmd-chips button:hover {
+  background: var(--green-dk);
+  color: var(--cream);
 }
 
 .contact-terminal {
@@ -3072,10 +2874,6 @@ section.projects[id] {
   color: var(--text-code);
   overflow: hidden;
   transition: border-color 160ms var(--ease);
-}
-
-.shell:hover {
-  border-color: var(--orange);
 }
 
 .shell-bar {
@@ -3121,6 +2919,15 @@ section.projects[id] {
   caret-color: var(--orange);
 }
 
+.tone-orange .shell input:focus-visible {
+  outline: 0;
+}
+
+.shell form:focus-within {
+  border-radius: 0 0 13px 13px;
+  box-shadow: inset 0 0 0 3px var(--orange);
+}
+
 .shell input::placeholder {
   color: var(--text-faint);
   opacity: 1;
@@ -3146,32 +2953,13 @@ section.projects[id] {
   transition: border-color 160ms var(--ease), color 160ms var(--ease);
 }
 
-.cmd-chips button:hover {
-  border-color: var(--orange);
-  color: var(--orange-text);
-}
-
-.cmd-chips button:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: 3px;
-}
-
-@media (max-width: 760px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-portrait {
-    justify-self: start;
-    width: 200px;
+@media (max-width: 960px) {
+  .contact-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
-  .contact-card {
-    padding: 24px 20px;
-  }
-
   .contact-links {
     grid-template-columns: 1fr;
   }
