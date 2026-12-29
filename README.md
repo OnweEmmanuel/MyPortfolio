@@ -15,7 +15,7 @@ It's a single-page React site with a bold, playful developer theme: a light and 
 | **Stack** | Skills as a draggable, throwable physics chip pile under a `package.json` card. |
 | **Experience** | Career shown as a `git log` whose cards fold into a stack as you scroll, with dense balanced cards for InfoDocs, EasyCrypto and the combined WeThinkCode tenures, then a short "How I can contribute" strip. |
 | **References** | Referee cards with portraits and contact numbers, dealt out like a hand of cards. |
-| **About** | Education, five languages on departure-board tiles, and hobbies as cards with self-drawing icons and joke stat bars. |
+| **About** | Education, five languages on departure-board tiles, and hobbies as playable cards: a button acts each one out, moves its joke stat and gets a comment. |
 | **Contact** | Contact links beside a dotted portrait that rises from behind a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
 | **Footer** | My local time on flipping departure-board tiles, section links, and a way back to the top. |
 
@@ -66,7 +66,7 @@ Almost all text lives in [`src/data.js`](src/data.js), so most updates don't tou
 | Skills in the chip pile | `stackGroups` |
 | Projects | `projects` (`scene: true` leaves it to a full-screen scene; otherwise `shot` picks the list illustration) |
 | "How I can contribute" strip | `services` |
-| Hobbies | `sideQuests` (`icon` names a drawing in `QuestIcon.jsx`) |
+| Hobbies | `sideQuests` (`icon` names a drawing in `QuestIcon.jsx` and a move in `Quest.jsx`; `plays` holds the comments) |
 | Workspace examples | `editorSnippets` (each token is `[type, text]`, where type sets the colour) |
 
 ### Kepa
@@ -103,7 +103,7 @@ MyPortfolio/
 │       ├── hero/              # Hero, CodeEditor (manual examples), Circuits (background art)
 │       ├── Nav.jsx
 │       ├── Experience.jsx, Stack.jsx, foldStack.js
-│       ├── About.jsx, FlapName.jsx, QuestIcon.jsx
+│       ├── About.jsx, FlapName.jsx, Quest.jsx, QuestIcon.jsx
 │       ├── Projects.jsx, References.jsx
 │       ├── Contact.jsx, Terminal.jsx, MailLink.jsx, Footer.jsx
 │       └── Reveal.jsx, BlockHead.jsx   # shared: scroll-in animation, section heading

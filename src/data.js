@@ -390,36 +390,73 @@ export const sideQuests = [
     icon: "target",
     text: "Battle Royale main, but I'll happily run Multiplayer too. I don't lose, I get lagged. Every win is pure skill; every death is my Wi-Fi's fault. Science.",
     stat: { label: "Blaming the ping", value: 97 },
+    action: "Fire",
+    plays: [
+      { line: "Missed. Did you see that lag?", change: 1 },
+      { line: "They teleported. Not my fault.", change: 1 },
+      { line: "Got them! Pure skill.", change: -1 },
+    ],
   },
   {
     title: "Clash of Clans",
     icon: "castle",
     text: "Building since 2019, with a 'strategic break' in the middle. Now at Town Hall 17, still upgrading walls. The only roadmap I've seen that's longer than enterprise software.",
     stat: { label: "Free builders", value: 0 },
+    action: "Upgrade",
+    plays: [
+      { line: "One down. Hundreds to go.", change: 0 },
+      { line: "Builder busy. Come back in two weeks.", change: 0 },
+      { line: "Finished! A new level just came out.", change: 0 },
+    ],
   },
   {
     title: "One Piece → Black Clover",
     icon: "flag",
     text: "All-time favourite: One Piece. 1,000+ episodes and somehow still too short. Currently on Black Clover: a guy with zero magic screams his way to the top. That's also my debugging strategy.",
     stat: { label: "Belief the One Piece is real", value: 100 },
+    action: "Set sail",
+    plays: [
+      { line: "Not on this island. Next episode.", change: 1 },
+      { line: "Another flashback. Worth it.", change: 1 },
+      { line: "Still out there. I can feel it.", change: 1 },
+    ],
   },
   {
     title: "Manga & manhwa",
     icon: "book",
     text: "Currently reading Overgeared and Tower of God. Team Urek Mazino, obviously. I read faster than they release, and cliffhangers should be a punishable offence.",
     stat: { label: "Patience for next chapter", value: 4 },
+    action: "Next chapter",
+    plays: [
+      { line: "Cliffhanger. Of course.", change: -1 },
+      { line: "Finished already. Now we wait.", change: -1 },
+      { line: "On break this week. Unbelievable.", change: -1 },
+    ],
   },
   {
     title: "Bowling",
     icon: "pin",
     text: "I'm actually good at this one. I almost always win, so the occasional gutter ball is really just me being kind to everyone else.",
     stat: { label: "Win rate (allegedly)", value: 90 },
+    action: "Bowl",
+    plays: [
+      { line: "Strike. Obviously.", change: 1 },
+      { line: "Strike again. Should I stop?", change: 1 },
+      { line: "Gutter ball. I was being kind.", change: -1 },
+    ],
   },
   {
     title: "Mini golf",
     icon: "golf",
     text: "Not good. Don't care. I have the most fun on the course while losing to people who 'never play'. Also, the windmill hole is rigged.",
     stat: { label: "Actual skill", value: 25 },
+    action: "Putt",
+    plays: [
+      { line: "Lipped out. Robbed.", change: -1 },
+      { line: "The windmill did that.", change: -1 },
+      { line: "I never liked this hole.", change: -1 },
+      { line: "It went in! Nobody was looking.", change: 3 },
+    ],
   },
 ];
 

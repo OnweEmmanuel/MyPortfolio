@@ -11,10 +11,10 @@ const ICONS = {
   golf: "M11 18V2l8 4.5-8 4.5M7 16.5c-2.5.5-4 1.3-4 2.3C3 20.5 7 22 12 22s9-1.5 9-3.2c0-1-1.5-1.8-4-2.3",
 };
 
-export default function QuestIcon({ name }) {
+export default function QuestIcon({ name, ref }) {
   const still = useReducedMotionConfig();
   return (
-    <svg className="quest-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg ref={ref} className="quest-icon" viewBox="0 0 24 24" aria-hidden="true">
       <motion.path
         d={ICONS[name]}
         initial={still ? false : { pathLength: 0, opacity: 0 }}
