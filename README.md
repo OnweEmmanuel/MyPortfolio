@@ -15,10 +15,8 @@ It's a single-page React site with a bold, playful developer theme: a light and 
 | **Stack** | Skills as a draggable, throwable physics chip pile under a `package.json` card. |
 | **Experience** | Career shown as a `git log`, with dense balanced cards for InfoDocs, EasyCrypto and the combined WeThinkCode tenures, then a short "How I can contribute" strip. |
 | **References** | Referee cards with portraits and contact numbers. |
-| **Education** | Cards for MANCOSA and WeThinkCode, linking to each school. |
-| **Side quests** | The fun bit: hobbies as game achievement cards (CODM, Clash of Clans, anime, manga, bowling, mini golf), each with a joke stat bar. |
-| **Languages** | Colourful language cards: English, Yoruba heritage, Yala from Cross River State, anime-taught Japanese and Blue Exorcist German. |
-| **Contact** | Email, phone, a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …), a compact site inquiry offer and a blended cutout portrait. |
+| **About** | Education, five languages, and hobbies as cards with drawn icons and joke stat bars. |
+| **Contact** | "LOUD" in container-wide type with a dotted portrait, contact links, and a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …). |
 
 The switch in the navigation changes between light and dark. The site follows the device until someone uses it, then remembers their choice.
 
@@ -67,7 +65,7 @@ Almost all text lives in [`src/data.js`](src/data.js), so most updates don't tou
 | Skills in the chip pile | `stackGroups` |
 | Projects | `projects` (`scene: true` leaves it to a full-screen scene; otherwise `shot` picks the list illustration) |
 | "How I can contribute" strip | `services` |
-| Hobbies | `sideQuests` and `nowPlaying` |
+| Hobbies | `sideQuests` (`icon` names a drawing in `QuestIcon.jsx`) |
 | Workspace examples | `editorSnippets` (each token is `[type, text]`, where type sets the colour) |
 
 ### Kepa
@@ -102,8 +100,8 @@ MyPortfolio/
 │   └── components/
 │       ├── hero/              # Hero, CodeEditor (manual examples), Circuits (background art)
 │       ├── Nav.jsx, Cursor.jsx
-│       ├── Experience.jsx, Education.jsx, Stack.jsx
-│       ├── Projects.jsx, SideQuests.jsx, Languages.jsx, References.jsx
+│       ├── Experience.jsx, Stack.jsx, About.jsx, QuestIcon.jsx
+│       ├── Projects.jsx, References.jsx
 │       ├── Contact.jsx, Terminal.jsx, MailLink.jsx, Footer.jsx
 │       └── Reveal.jsx, BlockHead.jsx   # shared: scroll-in animation, section heading
 ├── package.json

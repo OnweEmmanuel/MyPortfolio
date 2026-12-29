@@ -20,47 +20,31 @@ export const languages = [
     name: "English",
     hello: "hey!",
     level: "native",
-    tag: "everyday mode",
     note: "Native. My everyday language for work, docs, debugging and terrible jokes.",
-    tokens: ["hello", "ship it", "let's build"],
   },
   {
     name: "Yoruba",
     hello: "Báwo ni?",
     level: "intermediate",
-    tag: "heritage",
     note: "My heritage language and a big part of who I am. Intermediate, and still growing with it.",
-    tokens: ["Ẹ káàbọ̀ — welcome", "Báwo ni? — how are you", "Ẹ ṣé — thank you"],
   },
   {
     name: "Yala",
     hello: "gbole/agbolehi",
     level: "heritage",
-    tag: "dad's language · Cross River",
     note: "My dad's language from Cross River State. I don't know a single word yet — but it's my heritage, so it belongs here.",
-    tokens: ["Cross River State", "my dad's language", "0 words so far"],
   },
   {
     name: "Japanese",
     hello: "konnichiwa",
     level: "anime-taught",
-    tag: "One Piece energy",
     note: "Easy, speakable phrases picked up from anime — One Piece is the big one.",
-    tokens: [
-      "ohayou gozaimasu — good morning",
-      "ogenki desu ka? — how are you?",
-      "sayonara — goodbye",
-      "arigatou — thank you",
-    ],
   },
   {
     name: "German",
     hello: "Hallo!",
     level: "basic",
-    tag: "Blue Exorcist",
     note: "Greetings and numbers 1–10, learned from Blue Exorcist. The anime did the teaching.",
-    tokens: ["Hallo", "Guten Morgen", "Danke"],
-    numbers: ["eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"],
   },
 ];
 
@@ -96,9 +80,7 @@ export const navItems = [
   { id: "stack", label: "stack" },
   { id: "work", label: "work" },
   { id: "references", label: "refs" },
-  { id: "education", label: "education" },
-  { id: "side-quests", label: "fun" },
-  { id: "languages", label: "langs" },
+  { id: "about", label: "about" },
   { id: "contact", label: "contact" },
 ];
 
@@ -289,15 +271,6 @@ export const education = [
     field: "Information Technology",
     dates: "Jan 2023 – Dec 2026",
     completed: true,
-    skills: [
-      "Java",
-      "Databases",
-      "Software Engineering Practice",
-      "Systems Analysis & Design",
-      "IT Law & Ethics",
-      "Auditing",
-      "Capstone Project",
-    ],
   },
   {
     name: "WeThinkCode",
@@ -306,7 +279,6 @@ export const education = [
     field: "Information Systems",
     dates: "2018 – 2020",
     completed: true,
-    skills: ["C", "C++", "Java", "PHP", "Angular", "Bash", "Makefile", "Docker", "Object-Oriented Programming", "Full-Stack Development"],
   },
 ];
 
@@ -410,62 +382,43 @@ export const projects = [
 
 export const CODM_USERNAME = "STRANGER亗乂";
 
-export const nowPlaying = [
-  "watching: Black Clover",
-  "reading: Overgeared",
-  "dropping in: CODM BR",
-  "builders: all busy (always)",
-];
-
 // `facts` are shown as chips. Each stat is a joke "progress bar"; `value` can
 // go past 100, the bar just caps out.
 export const sideQuests = [
   {
-    tag: "BR main",
     title: "Call of Duty: Mobile",
-    icon: "🔫",
+    icon: "target",
     text: "Battle Royale main, but I'll happily run Multiplayer too. I don't lose, I get lagged. Every win is pure skill; every death is my Wi-Fi's fault. Science.",
-    facts: [`IGN: ${CODM_USERNAME}`, "21× Legendary BR", "7× Legendary MP"],
     stat: { label: "Blaming the ping", value: 97 },
   },
   {
-    tag: "Since 2019",
     title: "Clash of Clans",
-    icon: "🏰",
+    icon: "castle",
     text: "Building since 2019, with a 'strategic break' in the middle. Now at Town Hall 17, still upgrading walls. The only roadmap I've seen that's longer than enterprise software.",
-    facts: ["Town Hall 17", "Dragons", "Balloons", "Lightning spells"],
     stat: { label: "Free builders", value: 0 },
   },
   {
-    tag: "Anime",
     title: "One Piece → Black Clover",
-    icon: "🏴‍☠️",
+    icon: "flag",
     text: "All-time favourite: One Piece. 1,000+ episodes and somehow still too short. Currently on Black Clover: a guy with zero magic screams his way to the top. That's also my debugging strategy.",
-    facts: ["Favourite: One Piece", "Watching: Black Clover"],
     stat: { label: "Belief the One Piece is real", value: 100 },
   },
   {
-    tag: "Chapter addict",
     title: "Manga & manhwa",
-    icon: "📚",
+    icon: "book",
     text: "Currently reading Overgeared and Tower of God. Team Urek Mazino, obviously. I read faster than they release, and cliffhangers should be a punishable offence.",
-    facts: ["Overgeared", "Tower of God", "Urek Mazino supremacy"],
     stat: { label: "Patience for next chapter", value: 4 },
   },
   {
-    tag: "Undefeated-ish",
     title: "Bowling",
-    icon: "🎳",
+    icon: "pin",
     text: "I'm actually good at this one. I almost always win, so the occasional gutter ball is really just me being kind to everyone else.",
-    facts: ["High score: 130+", "Almost always wins"],
     stat: { label: "Win rate (allegedly)", value: 90 },
   },
   {
-    tag: "Just for fun",
     title: "Mini golf",
-    icon: "⛳",
+    icon: "golf",
     text: "Not good. Don't care. I have the most fun on the course while losing to people who 'never play'. Also, the windmill hole is rigged.",
-    facts: ["Skill: questionable", "Fun: maxed out"],
     stat: { label: "Actual skill", value: 25 },
   },
 ];

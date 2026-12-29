@@ -3,11 +3,9 @@ import { MotionConfig } from "motion/react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/hero/Hero.jsx";
 import Experience from "./components/Experience.jsx";
-import Education from "./components/Education.jsx";
+import About from "./components/About.jsx";
 import Stack from "./components/Stack.jsx";
 import Projects from "./components/Projects.jsx";
-import SideQuests from "./components/SideQuests.jsx";
-import Languages from "./components/Languages.jsx";
 import References from "./components/References.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
@@ -78,9 +76,7 @@ export default function App() {
         <Stack />
         <Experience />
         <References />
-        <Education />
-        <SideQuests />
-        <Languages />
+        <About />
         <Contact />
       </main>
 
