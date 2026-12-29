@@ -1,10 +1,10 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotionConfig } from "motion/react";
 import { nowPlaying, sideQuests } from "../data.js";
 import BlockHead from "./BlockHead.jsx";
 import Reveal from "./Reveal.jsx";
 
 function StatBar({ label, value }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionConfig();
   const width = `${Math.min(value, 100)}%`;
   return (
     <div className="quest-stat">

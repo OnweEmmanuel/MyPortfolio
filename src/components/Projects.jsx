@@ -1,6 +1,6 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useMotionValue, useReducedMotionConfig, useSpring } from "motion/react";
 import { projects } from "../data.js";
-import BlockHead from "./BlockHead.jsx";
+import KepaScene from "./projects/KepaScene.jsx";
 
 // Board cells left-to-right, top-to-bottom ("" = empty), and the order the marks are played in.
 const TTT_MOVES = ["X", "O", "X", "", "X", "O", "O", "", "X"];
@@ -212,7 +212,7 @@ function Shot({ type }) {
 
 // A browser-window card that tilts toward the mouse.
 function ProjectWindow({ project, index }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionConfig();
   const tiltX = useMotionValue(0);
   const tiltY = useMotionValue(0);
   const rotateX = useSpring(tiltX, { stiffness: 200, damping: 20 });
@@ -270,13 +270,18 @@ function ProjectWindow({ project, index }) {
   );
 }
 
+const kepa = projects.find((project) => project.title === "Kepa");
+const others = projects.filter((project) => project !== kepa);
+
 export default function Projects() {
   return (
-    <section className="block projects" id="projects">
-      <div className="wrap">
-        <BlockHead title="Projects" cmd="ls ~/work" />
+    <section className="projects" id="projects">
+      <div className="scenes">
+        <KepaScene project={kepa} />
+      </div>
+      <div className="wrap projects-rest">
         <div className="project-grid">
-          {projects.map((project, i) => (
+          {others.map((project, i) => (
             <ProjectWindow key={project.title} project={project} index={i} />
           ))}
         </div>

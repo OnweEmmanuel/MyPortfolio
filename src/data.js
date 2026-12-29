@@ -105,7 +105,33 @@ export const navItems = [
 ];
 
 // Token types: k = keyword, f = name/function, s = string, p = plain, c = comment
+// `note` replaces the "representative · simplified" label for real code.
 export const editorSnippets = [
+  {
+    label: "Angular",
+    file: "company-search.ts",
+    tokens: [
+      ["k", "export class"], ["f", " CompanySearchComponent"], ["p", " {\n  "], ["k", "private"],
+      ["p", " companies = "], ["f", "inject"], ["p", "("], ["f", "CompanyService"],
+      ["p", ");\n\n  "], ["k", "readonly"], ["p", " search = "], ["k", "new"], ["f", " FormControl"],
+      ["p", "("], ["s", '""'], ["p", ", { nonNullable: "], ["k", "true"], ["p", " });\n\n  "],
+      ["k", "readonly"], ["p", " companies$ = this.search.valueChanges."], ["f", "pipe"],
+      ["p", "(\n    "], ["f", "debounceTime"], ["p", "(300),\n    "], ["f", "distinctUntilChanged"],
+      ["p", "(),\n    "], ["f", "filter"], ["p", "((term) => term.length > 1),\n    "],
+      ["f", "switchMap"], ["p", "((term) => this.companies."], ["f", "search"], ["p", "(term)),\n  );\n}"],
+    ],
+  },
+  {
+    label: "React",
+    file: "letterWeight.js",
+    note: "the code behind this headline",
+    // Kept identical to src/components/hero/letterWeight.js by its test.
+    tokens: [
+      ["k", "export function"], ["f", " letterWeight"], ["p", "(distance, radius) {\n  "], ["k", "const"],
+      ["p", " closeness = Math."], ["f", "max"], ["p", "(0, 1 - distance / radius);\n  "], ["k", "return"],
+      ["p", " Math."], ["f", "round"], ["p", "(600 + 300 * closeness);\n}"],
+    ],
+  },
   {
     label: "Node.js",
     file: "company-sync.ts",
@@ -151,20 +177,6 @@ export const editorSnippets = [
       ["p", " () => "], ["f", "Company"], ["p", "::"], ["f", "updateOrCreate"], ["p", "(\n            ["],
       ["s", "'registration_number'"], ["p", " => $external->number],\n            ["], ["s", "'name'"],
       ["p", " => $external->name, "], ["s", "'status'"], ["p", " => $external->status],\n        ));\n    }\n}"],
-    ],
-  },
-  {
-    label: "Angular",
-    file: "company-search.ts",
-    tokens: [
-      ["k", "export class"], ["f", " CompanySearchComponent"], ["p", " {\n  "], ["k", "private"],
-      ["p", " companies = "], ["f", "inject"], ["p", "("], ["f", "CompanyService"],
-      ["p", ");\n\n  "], ["k", "readonly"], ["p", " search = "], ["k", "new"], ["f", " FormControl"],
-      ["p", "("], ["s", '""'], ["p", ", { nonNullable: "], ["k", "true"], ["p", " });\n\n  "],
-      ["k", "readonly"], ["p", " companies$ = this.search.valueChanges."], ["f", "pipe"],
-      ["p", "(\n    "], ["f", "debounceTime"], ["p", "(300),\n    "], ["f", "distinctUntilChanged"],
-      ["p", "(),\n    "], ["f", "filter"], ["p", "((term) => term.length > 1),\n    "],
-      ["f", "switchMap"], ["p", "((term) => this.companies."], ["f", "search"], ["p", "(term)),\n  );\n}"],
     ],
   },
 ];
@@ -335,9 +347,11 @@ export const stackGroups = [
   },
 ];
 
+// `scene: true` marks the projects that get their own full-screen scene.
 export const projects = [
   {
     title: "Kepa",
+    scene: true,
     badge: "Android app · 2026",
     url: "kepa › android",
     shot: "kepa",
@@ -357,6 +371,7 @@ export const projects = [
   },
   {
     title: "InfoDocs",
+    scene: true,
     badge: "Platform · 2024–26",
     url: "infodocs.co.za",
     shot: "api",
@@ -374,6 +389,7 @@ export const projects = [
   },
   {
     title: "EasyCrypto",
+    scene: true,
     badge: "Platform · 2021–23",
     url: "crypto.easyequities.co.za",
     shot: "crypto",

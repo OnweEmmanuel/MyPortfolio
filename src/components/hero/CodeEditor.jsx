@@ -61,7 +61,13 @@ export default function CodeEditor() {
         aria-labelledby={`${id}-tab-${index}`}
         tabIndex={0}
       >
-        <code aria-label={`Representative ${snippet.label} example, simplified for display`}>
+        <code
+          aria-label={
+            snippet.note
+              ? `${snippet.label}: ${snippet.note}`
+              : `Representative ${snippet.label} example, simplified for display`
+          }
+        >
           {snippet.tokens.map(([type, text], i) => (
             <span key={i} className={`tok-${type}`}>
               {text}
@@ -71,7 +77,7 @@ export default function CodeEditor() {
       </pre>
       <div className="editor-status">
         <span>{snippet.file}</span>
-        <span>representative · simplified</span>
+        <span>{snippet.note ?? "representative · simplified"}</span>
       </div>
     </div>
   );
