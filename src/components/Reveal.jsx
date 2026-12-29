@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotionConfig } from "motion/react";
 
 // Every variant is the same short fade and rise; the names stay so callers don't change.
 const rise = { opacity: 0, y: 8 };
@@ -6,7 +6,7 @@ const hidden = { up: rise, left: rise, pop: rise };
 
 // Fades its children in the first time they scroll into view.
 export default function Reveal({ as = "div", variant = "up", delay = 0, children, ...props }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionConfig();
   const Component = motion[as];
 
   return (

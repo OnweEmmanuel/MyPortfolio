@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotionConfig } from "motion/react";
 import Matter from "matter-js";
 import { stackGroups } from "../data.js";
 import BlockHead from "./BlockHead.jsx";
@@ -115,7 +115,7 @@ function buildPile(box, els) {
 // pieces when the section comes into view; grab one to drag or throw it.
 // Empty space in the tank still scrolls the page on touch screens.
 function ChipPile() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionConfig();
   const boxRef = useRef(null);
   const chipRefs = useRef([]);
   const [drop, setDrop] = useState(0);
@@ -215,6 +215,10 @@ function ChipPile() {
       if (pile.current) Engine.clear(pile.current.engine);
       pile.current = null;
       drag.current = null;
+      // The still version is laid out by CSS, so take the script's sizes and positions back.
+      box.style.height = "";
+      box.style.removeProperty("--chip-scale");
+      chipRefs.current.forEach((el) => el && (el.style.transform = ""));
     };
   }, [reduceMotion, drop]);
 
@@ -331,7 +335,7 @@ export default function Stack() {
             <pre className="pkg" aria-label="Tech stack written as a package.json file">
               <span className="p">{"{"}</span>
               {"\n  "}<span className="k">"name"</span>: <span className="s">"emmanuel-onwe"</span>,
-              {"\n  "}<span className="k">"version"</span>: <span className="s">"7.0.0"</span>, <span className="p">// years in</span>
+              {"\n  "}<span className="k">"version"</span>: <span className="s">"5.0.0"</span>, <span className="p">// 5+ years in</span>
               {"\n  "}<span className="k">"dependencies"</span>: <span className="p">{"{"}</span>
               {"\n    "}<span className="k">"laravel"</span>: <span className="s">"^13"</span>, <span className="k">"dotnet"</span>: <span className="s">"^8"</span>,
               {"\n    "}<span className="k">"react"</span>: <span className="s">"^19"</span>, <span className="k">"angular"</span>: <span className="s">"^22"</span>,
