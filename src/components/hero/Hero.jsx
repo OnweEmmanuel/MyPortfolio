@@ -1,70 +1,62 @@
-import Circuits from "./Circuits.jsx";
+import { useRef } from "react";
+import { motion, useMotionValue, useReducedMotionConfig, useScroll, useSpring, useTransform } from "motion/react";
 import CodeEditor from "./CodeEditor.jsx";
+import HeroName from "./HeroName.jsx";
+import { useMediaQuery } from "../../hooks/useMediaQuery.js";
 import { location } from "../../data.js";
 
-const LETTER_STAGGER_MS = 55;
+const SOFT = { stiffness: 120, damping: 18 };
 
-// Splits text into letters that rise in one after another, starting at letter `from`.
-function RisingText({ text, from, className }) {
-  return (
-    <span className={className}>
-      {[...text].map((char, i) => (
-        <span key={i} className="ch" style={{ animationDelay: `${250 + (from + i) * LETTER_STAGGER_MS}ms` }}>
-          {char}
-        </span>
-      ))}
-    </span>
-  );
-}
-
+// Scrolling away pulls the two names apart and swings the code window; the
+// window also leans towards the cursor.
 export default function Hero() {
-  return (
-    <header className="hero" id="top">
-      <Circuits />
+  const ref = useRef(null);
+  const still = useReducedMotionConfig();
+  const stacked = useMediaQuery("(max-width: 960px)"); // one column: nothing slides sideways or climbs over the text
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const firstX = useTransform(scrollYProgress, [0, 1], ["0%", "-38%"]);
+  const lastX = useTransform(scrollYProgress, [0, 1], ["0%", "95%"]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, -13]);
+  const leanX = useMotionValue(0);
+  const leanY = useMotionValue(0);
+  const rotateX = useSpring(leanX, SOFT);
+  const rotateY = useSpring(leanY, SOFT);
 
-      <div className="wrap hero-grid">
-        <div>
-          <span className="status-tag" title={location.summary}>
-            <i></i>{location.availability}
-          </span>
-          <h1 aria-label="Emmanuel Onwe">
-            <span className="line" aria-hidden="true">
-              <RisingText text="Emmanuel" from={0} />
-            </span>
-            <span className="line" aria-hidden="true">
-              <RisingText text="Onwe" from={8} className="accent" />
-            </span>
-          </h1>
+  const lean = ({ clientX, clientY, pointerType }) => {
+    if (pointerType !== "mouse") return;
+    leanX.set((0.5 - clientY / window.innerHeight) * 12);
+    leanY.set((clientX / window.innerWidth - 0.5) * 16);
+  };
+  const rest = () => {
+    leanX.set(0);
+    leanY.set(0);
+  };
+
+  return (
+    <header ref={ref} className="hero" id="top" onPointerMove={lean} onPointerLeave={rest}>
+      <span className="status-tag" title={location.summary}>
+        <i></i>
+        {location.availability}
+      </span>
+      <HeroName first="Emmanuel" last="Onwe" firstX={still || stacked ? 0 : firstX} lastX={still || stacked ? 0 : lastX} />
+      <div className="hero-lower">
+        <div className="hero-copy">
           <p className="hero-role">
             Full-Stack Software Engineer <span>· 5+ years</span>
           </p>
           <p className="lede">
-            At InfoDocs, I worked on company-record synchronisation, third-party integrations and the application
-            workflows around them. At EasyCrypto, my work spanned SQL, API endpoints, backend services and UI changes.
-            My broader experience covers TypeScript, Node.js, C#/.NET and PHP/Laravel, across backend architecture,
-            data flows and frontend development.
+            I build interfaces people rely on, and the systems behind them. At InfoDocs I worked across an Angular and
+            TypeScript frontend for a platform holding records on about 159,000 companies. At EasyCrypto I designed a
+            login announcement that is still in production, unchanged, years later. My own app, Kepa, is on Google Play.
           </p>
-          <div className="btns">
-            <a className="btn btn-orange" href="#projects">
-              View projects
-            </a>
-            <a className="btn btn-outline" href="#contact">
-              Get in touch
-            </a>
-          </div>
         </div>
-
-        <div className="stage">
-          <div className="blob" aria-hidden="true"></div>
+        <motion.div
+          className="editor-float"
+          style={still ? undefined : { y: stacked ? 0 : y, rotate, rotateX, rotateY, transformPerspective: 1100 }}
+        >
           <CodeEditor />
-          <div
-            className="sticker"
-            style={{ left: -14, top: 30, background: "var(--cream)", "--r": "-8deg" }}
-            title={location.summary}
-          >
-            {location.sticker}
-          </div>
-        </div>
+        </motion.div>
       </div>
     </header>
   );

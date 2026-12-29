@@ -1,4 +1,4 @@
-// Circuit-board traces behind the hero, drawn faintly with a node at each end.
+// Thick circuit-board traces behind the coloured scenes, with a node at each end.
 const TRACES = [
   [[0, 180], [220, 180], [280, 240], [520, 240], [560, 200], [700, 200]],
   [[0, 720], [160, 720], [230, 650], [420, 650], [470, 700], [640, 700]],
@@ -22,7 +22,7 @@ export default function Circuits() {
           <g key={d}>
             <path className="base" d={d} pathLength="1000" />
             {ends.map(([x, y]) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r="6" />
+              <circle key={`${x}-${y}`} cx={x} cy={y} r="17" />
             ))}
           </g>
         );
