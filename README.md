@@ -2,7 +2,7 @@
 
 Personal portfolio for **Emmanuel Onwe**, a Full-Stack Software Engineer with 5+ years of experience across TypeScript, Node.js, C#/.NET and PHP/Laravel. Based in Nigeria (WAT, UTC+1), available for EU and UK business hours and open to remote.
 
-It's a single-page React site with a bold, playful developer theme: a manual, keyboard-accessible code workspace, a continuous technology ticker, scroll-driven animation, and a terminal visitors can actually type into.
+It's a single-page React site with a bold, playful developer theme: a light and dark theme, a manual, keyboard-accessible code workspace, scroll-driven animation, and a terminal visitors can actually type into.
 
 ---
 
@@ -10,17 +10,17 @@ It's a single-page React site with a bold, playful developer theme: a manual, ke
 
 | Section | What it does |
 | --- | --- |
-| **Hero** | Big animated name, plus a tilted code workspace with four manually selected, keyboard-accessible technology examples. Animated circuit-board background and code symbols that move with the mouse. |
-| **Technology ticker** | A tilted, full-bleed tape of technologies grouped by layer. Pauses on hover; wraps statically under reduced motion. |
-| **Projects** | Compact three-column browser-window cards that tilt slightly toward the mouse. Clicking a card opens the project. |
-| **Experience** | Career shown as a `git log`, with dense balanced cards for InfoDocs, EasyCrypto and the combined WeThinkCode tenures. |
-| **Capabilities** | How I can contribute: three engineering-focused categories with typical work. |
-| **Stack** | Skills as a draggable, throwable physics chip pile next to a `package.json` card. |
-| **Education** | Cards for MANCOSA and WeThinkCode, linking to each school. |
+| **Hero** | Full-width name whose letters thicken near the cursor, plus a tilted, keyboard-accessible code workspace. |
+| **Projects** | Full-screen scenes for Kepa, EasyCrypto and InfoDocs (the last two with working demos on made-up data), then a large list of the rest with previews. |
+| **Stack** | Skills as a draggable, throwable physics chip pile under a `package.json` card. |
+| **Experience** | Career shown as a `git log`, with dense balanced cards for InfoDocs, EasyCrypto and the combined WeThinkCode tenures, then a short "How I can contribute" strip. |
 | **References** | Referee cards with portraits and contact numbers. |
+| **Education** | Cards for MANCOSA and WeThinkCode, linking to each school. |
 | **Side quests** | The fun bit: hobbies as game achievement cards (CODM, Clash of Clans, anime, manga, bowling, mini golf), each with a joke stat bar. |
 | **Languages** | Colourful language cards: English, Yoruba heritage, Yala from Cross River State, anime-taught Japanese and Blue Exorcist German. |
 | **Contact** | Email, phone, a working terminal (`help`, `whoami`, `location`, `hobbies`, `sudo hire-me`, …), a compact site inquiry offer and a blended cutout portrait. |
+
+The switch in the navigation changes between light and dark. The site follows the device until someone uses it, then remembers their choice.
 
 People who have "reduce motion" turned on in their device settings get a still version of the site.
 
@@ -65,11 +65,10 @@ Almost all text lives in [`src/data.js`](src/data.js), so most updates don't tou
 | Jobs | `experience` (set `head: true` on your current role; use `dense: true` with `groups` for compact two-column cards, or `tenures` for combined roles) |
 | Schools | `education` |
 | Skills in the chip pile | `stackGroups` |
-| Projects | `projects` (add `link` to make the card clickable; `shot` picks the illustration) |
-| Capabilities | `services` |
+| Projects | `projects` (`scene: true` leaves it to a full-screen scene; otherwise `shot` picks the list illustration) |
+| "How I can contribute" strip | `services` |
 | Hobbies | `sideQuests` and `nowPlaying` |
 | Workspace examples | `editorSnippets` (each token is `[type, text]`, where type sets the colour) |
-| Technology ticker | `technologyGroups` (group label and skills) |
 
 ### Kepa
 
@@ -97,13 +96,14 @@ MyPortfolio/
 │   ├── utils.js
 │   ├── hooks/
 │   │   ├── useActiveSection.js   # highlights the nav link for the section in view
-│   │   └── useMediaQuery.js
+│   │   ├── useMediaQuery.js
+│   │   ├── useMotionOff.js       # one switch for all animation
+│   │   └── useTheme.js           # light and dark mode
 │   └── components/
 │       ├── hero/              # Hero, CodeEditor (manual examples), Circuits (background art)
 │       ├── Nav.jsx, Cursor.jsx
-│       ├── TechnologyTicker.jsx
 │       ├── Experience.jsx, Education.jsx, Stack.jsx
-│       ├── Projects.jsx, Services.jsx, SideQuests.jsx, Languages.jsx, References.jsx
+│       ├── Projects.jsx, SideQuests.jsx, Languages.jsx, References.jsx
 │       ├── Contact.jsx, Terminal.jsx, MailLink.jsx, Footer.jsx
 │       └── Reveal.jsx, BlockHead.jsx   # shared: scroll-in animation, section heading
 ├── package.json
@@ -126,7 +126,7 @@ The site is served from the `/MyPortfolio/` sub-path, so `base` in [`vite.config
 
 ## History
 
-This site started as a dark, vanilla HTML/CSS/JS page. It was then converted to React and redesigned into this light, orange-and-green version.
+This site started as a dark, vanilla HTML/CSS/JS page. It was then converted to React and redesigned into this orange-and-green version, with light and dark themes.
 
 ---
 

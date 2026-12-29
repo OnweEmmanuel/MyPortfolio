@@ -93,11 +93,10 @@ export const references = [
 // Nav links, in page order; each id matches a section on the homepage.
 export const navItems = [
   { id: "projects", label: "projects" },
-  { id: "work", label: "work" },
-  { id: "services", label: "capabilities" },
   { id: "stack", label: "stack" },
-  { id: "education", label: "education" },
+  { id: "work", label: "work" },
   { id: "references", label: "refs" },
+  { id: "education", label: "education" },
   { id: "side-quests", label: "fun" },
   { id: "languages", label: "langs" },
   { id: "contact", label: "contact" },
@@ -178,14 +177,6 @@ export const editorSnippets = [
       ["p", " => $external->name, "], ["s", "'status'"], ["p", " => $external->status],\n        ));\n    }\n}"],
     ],
   },
-];
-
-export const technologyGroups = [
-  { label: "languages", skills: ["JavaScript", "TypeScript", "C#", "PHP", "Java"] },
-  { label: "backend", skills: ["Node.js", ".NET", "Laravel"] },
-  { label: "frontend", skills: ["Angular", "React"] },
-  { label: "data + cache", skills: ["MySQL", "MongoDB", "Redis"] },
-  { label: "tools", skills: ["Git", "Docker"] },
 ];
 
 // Career summary shown above the timeline.
@@ -483,29 +474,14 @@ export const services = [
   {
     title: "Full-stack product development",
     pitch: "Build and improve features across the frontend, API and database, within an existing product architecture.",
-    includes: [
-      "New product features and internal workflows",
-      "Angular or React interfaces backed by REST APIs",
-      "Application logic and supporting database changes",
-    ],
   },
   {
     title: "APIs, integrations & data integrity",
     pitch: "Connect systems and keep their data consistent, traceable and safe to change.",
-    includes: [
-      "REST API endpoints and third-party integrations",
-      "Data synchronisation, validation and change provenance",
-      "Reporting and workflows built around shared data",
-    ],
   },
   {
     title: "Maintaining & improving existing systems",
     pitch: "Work through real production code to fix defects, improve behaviour and make future changes safer.",
-    includes: [
-      "Root-cause debugging and regression testing",
-      "Performance and database-query improvements",
-      "Framework upgrades, documentation and peer review",
-    ],
   },
 ];
 

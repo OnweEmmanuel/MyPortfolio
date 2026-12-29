@@ -2,12 +2,10 @@ import { useEffect } from "react";
 import { MotionConfig } from "motion/react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/hero/Hero.jsx";
-import TechnologyTicker from "./components/TechnologyTicker.jsx";
 import Experience from "./components/Experience.jsx";
 import Education from "./components/Education.jsx";
 import Stack from "./components/Stack.jsx";
 import Projects from "./components/Projects.jsx";
-import Services from "./components/Services.jsx";
 import SideQuests from "./components/SideQuests.jsx";
 import Languages from "./components/Languages.jsx";
 import References from "./components/References.jsx";
@@ -76,13 +74,11 @@ export default function App() {
 
       <main>
         <Hero />
-        <TechnologyTicker />
         <Projects />
-        <Experience />
-        <Services />
         <Stack />
-        <Education />
+        <Experience />
         <References />
+        <Education />
         <SideQuests />
         <Languages />
         <Contact />

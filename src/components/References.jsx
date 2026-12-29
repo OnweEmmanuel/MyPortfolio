@@ -6,9 +6,6 @@ import Reveal from "./Reveal.jsx";
 export default function References() {
   return (
     <section className="block references" id="references">
-      <span className="ghost-text" aria-hidden="true">
-        refs
-      </span>
       <div className="wrap">
         <BlockHead title="References" cmd="cat references.log" />
         <div className="ref-grid">

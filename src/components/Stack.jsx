@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotionConfig } from "motion/react";
 import Matter from "matter-js";
 import { stackGroups } from "../data.js";
-import BlockHead from "./BlockHead.jsx";
 import Reveal from "./Reveal.jsx";
 
 const { Engine, Bodies, Body, Composite, Constraint } = Matter;
@@ -14,9 +13,9 @@ const STEP = 1000 / 60; // physics step, ms
 const MAX_THROW = 24; // px per step a released chip may fly at
 const SPAWN_EVERY = 70; // ms between chips joining the drop
 const GAP = 3; // px between neighbouring chips in a row
-const FILL = 0.92; // how much of the tank the pile should reach beside the card
+const FILL = 0.8; // how much of the tank the pile should reach, clear of the card
 const HEADROOM = 56; // px above the pile on a phone, for the hint and a throw
-const SIDE_BY_SIDE = "(min-width: 961px)"; // tank beside the card, same height
+const SIDE_BY_SIDE = "(min-width: 961px)"; // card above the tank, which has a fixed height
 
 const shuffle = (list) => list.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
 
@@ -50,7 +49,7 @@ function plan(sizes, width, order) {
 
 const measure = (els) => els.map((el) => ({ w: el.offsetWidth, h: el.offsetHeight }));
 
-// Sets up one drop. Beside the card the tank's height is fixed, so the chips
+// Sets up one drop. On wide screens the tank's height is fixed, so the chips
 // are scaled until the planned pile fills about FILL of it; stacked on a
 // phone the tank instead fits the pile at normal size plus HEADROOM.
 function buildPile(box, els) {
@@ -68,7 +67,7 @@ function buildPile(box, els) {
       const scaled = base.map(({ w, h }) => ({ w: w * scale, h: h * scale }));
       const { top } = plan(scaled, width, order);
       scale *= Math.sqrt((height * FILL) / Math.max(top, 1));
-      scale = Math.min(Math.max(scale, 0.75), 1.6);
+      scale = Math.min(Math.max(scale, 0.75), 2.4);
     }
     box.style.setProperty("--chip-scale", scale.toFixed(3));
   }
@@ -316,42 +315,42 @@ function ChipPile() {
 
 export default function Stack() {
   return (
-    <section className="block stack" id="stack">
-      <div className="wrap">
-        <BlockHead title="The stack" cmd="package.json" />
-        <div className="stack-grid">
-          <Reveal className="pile-col">
-            <ChipPile />
-          </Reveal>
-          <Reveal className="pkg-card" delay={0.15}>
-            <div className="pkg-bar">
-              <div className="window-dots" aria-hidden="true">
-                <i></i>
-                <i></i>
-                <i></i>
-              </div>
-              <span>package.json</span>
+    <section className="block stack tone-green" id="stack">
+      <div className="wrap stack-grid">
+        <Reveal as="h2" className="stack-title">
+          The stack
+        </Reveal>
+        <Reveal className="pile-col">
+          <ChipPile />
+        </Reveal>
+        <Reveal className="pkg-card" delay={0.15}>
+          <div className="pkg-bar">
+            <div className="window-dots" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
             </div>
-            <pre className="pkg" aria-label="Tech stack written as a package.json file">
-              <span className="p">{"{"}</span>
-              {"\n  "}<span className="k">"name"</span>: <span className="s">"emmanuel-onwe"</span>,
-              {"\n  "}<span className="k">"version"</span>: <span className="s">"5.0.0"</span>, <span className="p">// 5+ years in</span>
-              {"\n  "}<span className="k">"dependencies"</span>: <span className="p">{"{"}</span>
-              {"\n    "}<span className="k">"laravel"</span>: <span className="s">"^13"</span>, <span className="k">"dotnet"</span>: <span className="s">"^8"</span>,
-              {"\n    "}<span className="k">"react"</span>: <span className="s">"^19"</span>, <span className="k">"angular"</span>: <span className="s">"^22"</span>,
-              {"\n    "}<span className="k">"flutter"</span>: <span className="s">"^3"</span>, <span className="k">"kotlin"</span>: <span className="s">"^2"</span>,
-              {"\n    "}<span className="k">"typescript"</span>: <span className="s">"^5"</span>, <span className="k">"tailwindcss"</span>: <span className="s">"^4"</span>,
-              {"\n    "}<span className="k">"postgresql"</span>: <span className="s">"*"</span>, <span className="k">"mysql"</span>: <span className="s">"*"</span>,
-              {"\n    "}<span className="k">"redis"</span>: <span className="s">"*"</span>, <span className="k">"docker"</span>: <span className="s">"*"</span>,
-              {"\n    "}<span className="k">"remotion"</span>: <span className="s">"^4"</span>
-              {"\n  "}<span className="p">{"}"}</span>,
-              {"\n  "}<span className="k">"scripts"</span>: <span className="p">{"{"}</span>
-              {"\n    "}<span className="k">"hire"</span>: <span className="o">"email cyberkuv@gmail.com"</span>
-              {"\n  "}<span className="p">{"}"}</span>
-              {"\n"}<span className="p">{"}"}</span>
-            </pre>
-          </Reveal>
-        </div>
+            <span>package.json</span>
+          </div>
+          <pre className="pkg" aria-label="Tech stack written as a package.json file">
+            <span className="p">{"{"}</span>
+            {"\n  "}<span className="k">"name"</span>: <span className="s">"emmanuel-onwe"</span>,
+            {"\n  "}<span className="k">"version"</span>: <span className="s">"5.0.0"</span>, <span className="p">// 5+ years in</span>
+            {"\n  "}<span className="k">"dependencies"</span>: <span className="p">{"{"}</span>
+            {"\n    "}<span className="k">"laravel"</span>: <span className="s">"^13"</span>, <span className="k">"dotnet"</span>: <span className="s">"^8"</span>,
+            {"\n    "}<span className="k">"react"</span>: <span className="s">"^19"</span>, <span className="k">"angular"</span>: <span className="s">"^22"</span>,
+            {"\n    "}<span className="k">"flutter"</span>: <span className="s">"^3"</span>, <span className="k">"kotlin"</span>: <span className="s">"^2"</span>,
+            {"\n    "}<span className="k">"typescript"</span>: <span className="s">"^5"</span>, <span className="k">"tailwindcss"</span>: <span className="s">"^4"</span>,
+            {"\n    "}<span className="k">"postgresql"</span>: <span className="s">"*"</span>, <span className="k">"mysql"</span>: <span className="s">"*"</span>,
+            {"\n    "}<span className="k">"redis"</span>: <span className="s">"*"</span>, <span className="k">"docker"</span>: <span className="s">"*"</span>,
+            {"\n    "}<span className="k">"remotion"</span>: <span className="s">"^4"</span>
+            {"\n  "}<span className="p">{"}"}</span>,
+            {"\n  "}<span className="k">"scripts"</span>: <span className="p">{"{"}</span>
+            {"\n    "}<span className="k">"hire"</span>: <span className="o">"email cyberkuv@gmail.com"</span>
+            {"\n  "}<span className="p">{"}"}</span>
+            {"\n"}<span className="p">{"}"}</span>
+          </pre>
+        </Reveal>
       </div>
     </section>
   );
