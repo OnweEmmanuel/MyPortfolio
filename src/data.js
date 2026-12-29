@@ -10,7 +10,6 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/emmanuel-onwe-97355a184
 export const location = {
   country: "Nigeria",
   timezone: "WAT, UTC+1",
-  sticker: "based in Nigeria",
   availability: "EU/UK hours · open to remote",
   summary: "Based in Nigeria (WAT, UTC+1). Available for EU and UK business hours. Open to remote.",
 };
@@ -353,8 +352,6 @@ export const projects = [
     title: "Kepa",
     scene: true,
     badge: "Android app · 2026",
-    url: "kepa › android",
-    shot: "kepa",
     description:
       "A free, private tracker for subscriptions, debit orders, renewals and warranties, built in Flutter for West and Southern Africa. Reminders, bank-statement import and on-device slip scanning; nothing leaves the phone. Now on Google Play.",
     // Kepa is live on Google Play; its site and source live in OnweEmmanuel/kepa-site.
@@ -363,7 +360,6 @@ export const projects = [
   {
     title: "Kepa website",
     badge: "Website · Astro · 2026",
-    url: "getkepa.pages.dev",
     shot: "kepa-site",
     description:
       "Kepa's own site, separate from the app: a static Astro build with no trackers, a light and dark theme that swaps in matching app screenshots, and motion that steps aside for reduced-motion settings.",
@@ -373,15 +369,12 @@ export const projects = [
     title: "InfoDocs",
     scene: true,
     badge: "Platform · 2024–26",
-    url: "infodocs.co.za",
-    shot: "api",
     description: "Full-stack work on a company-secretarial platform: an Angular and TypeScript frontend, a Laravel backend, and records kept in sync across several data providers.",
     link: { label: "visit infodocs", href: "https://infodocs.co.za/" },
   },
   {
     title: "Habivelo",
     badge: "Laravel API · discontinued",
-    url: "github › habivelo",
     shot: "habivelo",
     description:
       "A full-stack application built to explore practical backend engineering and application architecture: a Laravel REST API, PostgreSQL, authentication and an API-integrated frontend, with all 43 routes documented, backend tests, and Docker for local development.",
@@ -391,15 +384,12 @@ export const projects = [
     title: "EasyCrypto",
     scene: true,
     badge: "Platform · 2021–23",
-    url: "crypto.easyequities.co.za",
-    shot: "crypto",
     description: "Full-stack work on EasyEquities' crypto platform. I designed its login announcement: shown once, then back only when there's something new. It's still live, unchanged, years later.",
     link: { label: "visit easycrypto", href: "https://crypto.easyequities.co.za/" },
   },
   {
     title: "This portfolio",
     badge: "Live · React + Motion",
-    url: "emmanuel.onwe",
     shot: "portfolio",
     description: "Rebuilt from vanilla HTML to React, with a typing editor, scroll-driven art, and a working terminal.",
     link: { label: "view source", href: "https://github.com/OnweEmmanuel/MyPortfolio" },
@@ -407,7 +397,6 @@ export const projects = [
   {
     title: "Olutomi Kassim, digital CV",
     badge: "Client site",
-    url: "kassimd813-cloud.github.io",
     shot: "graph",
     description: "A digital CV for a Cape Town mathematics educator, designed around graphs and equations, with his teaching career plotted as a timeline.",
     link: { label: "visit the cv", href: "https://kassimd813-cloud.github.io/" },
@@ -415,7 +404,6 @@ export const projects = [
   {
     title: "Dice Roller",
     badge: "Android",
-    url: "github › dice-roller",
     shot: "dice",
     description: "A small Android app from when I was learning mobile fundamentals.",
     link: { label: "view code", href: "https://github.com/OnweEmmanuel/dice-roller" },
@@ -423,7 +411,6 @@ export const projects = [
   {
     title: "Tic-tac-toe",
     badge: "Python · terminal",
-    url: "github › tick-tack-toe",
     shot: "tictactoe",
     description: "A two-player tic-tac-toe game that runs right in the terminal, written in Python.",
     link: { label: "view code", href: "https://github.com/OnweEmmanuel/tick-tack-toe" },

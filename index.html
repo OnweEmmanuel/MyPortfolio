@@ -9,6 +9,15 @@
       content="Portfolio website of Emmanuel Onwe, a Full-Stack Software Engineer with 5+ years of experience across TypeScript, Node.js, C#/.NET and PHP/Laravel, based in Nigeria (WAT, UTC+1), available for EU and UK business hours and open to remote."
     />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Runs before the first paint so a dark visitor never sees a white flash.
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem("theme"); } catch {}
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
     <link rel="canonical" href="https://onweemmanuel.github.io/MyPortfolio/" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Emmanuel Onwe" />
@@ -75,6 +84,8 @@
       .prerender h1 { margin: 0 0 .25em; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
       .prerender a { color: #015d47; }
       html { background: #ffffff; }
+      html[data-theme="dark"] { background: #0c1613; color-scheme: dark; }
+      [data-theme="dark"] .prerender, [data-theme="dark"] .prerender a { color: #e4f1eb; }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
